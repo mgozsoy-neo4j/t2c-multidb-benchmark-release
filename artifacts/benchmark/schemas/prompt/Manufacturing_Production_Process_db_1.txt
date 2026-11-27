@@ -1,0 +1,11 @@
+Node properties:
+WorkOrder {product_sku: STRING, quantity: FLOAT, due_date: DATE, priority_level: STRING, WorkOrder_id: STRING, status: STRING}
+ManufacturingOperation {standard_duration: INTEGER, name: STRING, ManufacturingOperation_id: STRING, quality_specifications: STRING, resource_requirements: STRING}
+Product {name: STRING, description: STRING, Product_id: STRING}
+BillOfMaterials {effective_date: DATE, BillOfMaterials_id: STRING, version: STRING}
+Relationship properties:
+
+The relationships:
+(:WorkOrder)-[:TRIGGERS]->(:ManufacturingOperation)
+(:WorkOrder)-[:DEFINED_BY]->(:Product)
+(:Product)-[:USES_BOM]->(:BillOfMaterials)

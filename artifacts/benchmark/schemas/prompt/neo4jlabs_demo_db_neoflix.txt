@@ -1,0 +1,51 @@
+Node properties:
+Movie {average_vote: FLOAT, overview: STRING, revenue: FLOAT, poster_path: STRING, vote_count: INTEGER, status: STRING, title: STRING, imdb_id: STRING, release_date: DATE, budget: INTEGER, runtime: FLOAT, popularity: FLOAT, homepage: STRING, id: INTEGER, original_title: STRING, original_language: STRING, tagline: STRING}
+Language {id: STRING, name: STRING}
+Country {id: STRING, name: STRING}
+Genre {id: INTEGER, name: STRING}
+ProductionCompany {id: INTEGER, name: STRING}
+Collection {name: STRING, id: INTEGER, backdrop_path: STRING, poster_path: STRING}
+Person {profile_path: STRING, id: INTEGER, name: STRING, gender: INTEGER}
+User {id: INTEGER, dateOfBirth: DATE, firstName: STRING, lastName: STRING, password: STRING, email: STRING}
+Keyword {id: INTEGER, name: STRING}
+Video {tagline: STRING, average_vote: FLOAT, overview: STRING, revenue: FLOAT, poster_path: STRING, vote_count: INTEGER, title: STRING, release_date: DATE, status: STRING, budget: INTEGER, popularity: FLOAT, imdb_id: STRING, original_title: STRING, id: INTEGER, runtime: FLOAT, original_language: STRING, homepage: STRING}
+Adult {average_vote: FLOAT, overview: STRING, revenue: FLOAT, poster_path: STRING, vote_count: INTEGER, title: STRING, release_date: DATE, status: STRING, budget: INTEGER, popularity: FLOAT, imdb_id: STRING, original_title: STRING, id: INTEGER, runtime: FLOAT, original_language: STRING, tagline: STRING, homepage: STRING}
+Package {price: FLOAT, duration: DURATION, id: INTEGER, name: STRING}
+Subscription {expiresAt: DATE_TIME, id: STRING}
+Relationship properties:
+CAST_FOR {credit_id: STRING, order: INTEGER, character: STRING, cast_id: INTEGER}
+CREW_FOR {credit_id: STRING, job: STRING, department: STRING}
+RATED {timestamp: DATE_TIME, rating: FLOAT}
+The relationships:
+(:Movie)-[:ORIGINAL_LANGUAGE]->(:Language)
+(:Movie)-[:SPOKEN_IN_LANGUAGE]->(:Language)
+(:Movie)-[:PRODUCED_IN_COUNTRY]->(:Country)
+(:Movie)-[:IN_GENRE]->(:Genre)
+(:Movie)-[:PRODUCED_BY]->(:ProductionCompany)
+(:Movie)-[:IN_COLLECTION]->(:Collection)
+(:Movie)-[:HAS_KEYWORD]->(:Keyword)
+(:Person)-[:CAST_FOR]->(:Movie)
+(:Person)-[:CAST_FOR]->(:Adult)
+(:Person)-[:CAST_FOR]->(:Video)
+(:Person)-[:CREW_FOR]->(:Movie)
+(:Person)-[:CREW_FOR]->(:Video)
+(:Person)-[:CREW_FOR]->(:Adult)
+(:User)-[:RATED]->(:Movie)
+(:User)-[:RATED]->(:Video)
+(:User)-[:RATED]->(:Adult)
+(:User)-[:PURCHASED]->(:Subscription)
+(:Video)-[:ORIGINAL_LANGUAGE]->(:Language)
+(:Video)-[:SPOKEN_IN_LANGUAGE]->(:Language)
+(:Video)-[:PRODUCED_IN_COUNTRY]->(:Country)
+(:Video)-[:IN_GENRE]->(:Genre)
+(:Video)-[:PRODUCED_BY]->(:ProductionCompany)
+(:Video)-[:HAS_KEYWORD]->(:Keyword)
+(:Video)-[:IN_COLLECTION]->(:Collection)
+(:Adult)-[:ORIGINAL_LANGUAGE]->(:Language)
+(:Adult)-[:SPOKEN_IN_LANGUAGE]->(:Language)
+(:Adult)-[:PRODUCED_IN_COUNTRY]->(:Country)
+(:Adult)-[:IN_GENRE]->(:Genre)
+(:Adult)-[:PRODUCED_BY]->(:ProductionCompany)
+(:Adult)-[:HAS_KEYWORD]->(:Keyword)
+(:Package)-[:PROVIDES_ACCESS_TO]->(:Genre)
+(:Subscription)-[:FOR_PACKAGE]->(:Package)

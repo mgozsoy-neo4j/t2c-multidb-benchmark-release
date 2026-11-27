@@ -1,0 +1,220 @@
+{
+  "format": 1,
+  "generated_at": "2026-10-09T12:51:00.945564+00:00",
+  "generator": "neo4j_graphrag.schema.get_schema",
+  "neo4j_graphrag_version": "1.16.1",
+  "options": {
+    "is_enhanced": false,
+    "sanitize": false,
+    "sample": -1,
+    "excluded_properties": [
+      "_pid"
+    ]
+  },
+  "database_count": 29,
+  "schemas": [
+    {
+      "database_id": "Financial_Payment_db_0",
+      "physical_database": "financial-payment-db-0",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Financial_Payment_db_0.txt",
+      "sha256": "551d4f070ccb7daca7b58dfee722a68a27906963a29b08ea5588bd101013e50c"
+    },
+    {
+      "database_id": "Financial_Payment_db_1",
+      "physical_database": "financial-payment-db-1",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Financial_Payment_db_1.txt",
+      "sha256": "a6fda3e4581b753ef3badeedd5155d7bbdc2c80e4c5c8f876402413a70586aba"
+    },
+    {
+      "database_id": "Financial_Payment_db_2",
+      "physical_database": "financial-payment-db-2",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Financial_Payment_db_2.txt",
+      "sha256": "5c449a48c3067ffa769933efe12d82c47e52334a03af8deec1e4c757e110dfb7"
+    },
+    {
+      "database_id": "Financial_Payment_db_3",
+      "physical_database": "financial-payment-db-3",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Financial_Payment_db_3.txt",
+      "sha256": "daee107d4df9f82fd48c768c45038923d36bb20dce6b5c51ea1b6aa394bb34b0"
+    },
+    {
+      "database_id": "Financial_Payment_db_4",
+      "physical_database": "financial-payment-db-4",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Financial_Payment_db_4.txt",
+      "sha256": "9c48ee841d611c69e8c6352e22864ef3d32f32c3d2b5cc06f220c252ee8619b2"
+    },
+    {
+      "database_id": "Financial_Payment_db_5",
+      "physical_database": "financial-payment-db-5",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Financial_Payment_db_5.txt",
+      "sha256": "00a8e9a46d002e33e99d877bb3b786d22724f223ef95ab221f471cb1e0d24e0c"
+    },
+    {
+      "database_id": "Financial_Payment_db_6",
+      "physical_database": "financial-payment-db-6",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Financial_Payment_db_6.txt",
+      "sha256": "539b22e9ca181a4dad5ff6fd8ff6d4d29361f95be55d08fa8d008e71e1e3cfbd"
+    },
+    {
+      "database_id": "Information_Technology_IT_Asset_Management_db_0",
+      "physical_database": "it-asset-management-db-0",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Information_Technology_IT_Asset_Management_db_0.txt",
+      "sha256": "24fe54b00ae6a3192008a6395bd52dca70dc52124cd94c4be536e08567a6eb3e"
+    },
+    {
+      "database_id": "Information_Technology_IT_Asset_Management_db_1",
+      "physical_database": "it-asset-management-db-1",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Information_Technology_IT_Asset_Management_db_1.txt",
+      "sha256": "addc615d1d49ee198fcd6cc9aa36f52b2bf9f2508cada9b35109043920544182"
+    },
+    {
+      "database_id": "Knowledge_Graph_Geography_db_0",
+      "physical_database": "knowledge-graph-geography-db-0",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Knowledge_Graph_Geography_db_0.txt",
+      "sha256": "1ea3740a8ababfd524b74c2e666ca84b49e571e14d6cb0e133d3637bfff721f3"
+    },
+    {
+      "database_id": "Knowledge_Graph_Geography_db_1",
+      "physical_database": "knowledge-graph-geography-db-1",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Knowledge_Graph_Geography_db_1.txt",
+      "sha256": "d88943d1f90a4bf9158dbd9b1560bfa1e16bb9f4e4cd8bb3e059f5479d06cb27"
+    },
+    {
+      "database_id": "Knowledge_Graph_Geography_db_2",
+      "physical_database": "knowledge-graph-geography-db-2",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Knowledge_Graph_Geography_db_2.txt",
+      "sha256": "3dc9d4d6df84a0fd3b3147862c0111432e60d8279247dc64c9c0ad678889381c"
+    },
+    {
+      "database_id": "Knowledge_Graph_Geography_db_3",
+      "physical_database": "knowledge-graph-geography-db-3",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Knowledge_Graph_Geography_db_3.txt",
+      "sha256": "432357e4e624cd21b56f697745ac26b7a96c97ede59fa44cadbb3f55a6103ad8"
+    },
+    {
+      "database_id": "Knowledge_Graph_Geography_db_4",
+      "physical_database": "knowledge-graph-geography-db-4",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Knowledge_Graph_Geography_db_4.txt",
+      "sha256": "06421db47fbae83749f42d220c3b0535ef194af4f4a28d5ceabc7cafe34cfde3"
+    },
+    {
+      "database_id": "Manufacturing_BOM(Bill_Of_Materials)",
+      "physical_database": "manufacturing-bom",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Manufacturing_BOM(Bill_Of_Materials).txt",
+      "sha256": "8835226806bb7002766bcb444052112adf7bf1fffddff463aa5603acce8b2204"
+    },
+    {
+      "database_id": "Manufacturing_BOM(Bill_Of_Materials)_db_0",
+      "physical_database": "manufacturing-bom-db-0",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Manufacturing_BOM(Bill_Of_Materials)_db_0.txt",
+      "sha256": "8953996f38a0b4b810d5be8dd1b63181fbad078474a0e000822c46d00714cc6e"
+    },
+    {
+      "database_id": "Manufacturing_BOM(Bill_Of_Materials)_db_1",
+      "physical_database": "manufacturing-bom-db-1",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Manufacturing_BOM(Bill_Of_Materials)_db_1.txt",
+      "sha256": "0a8abbab4334b23f16c2ff52f7ef78a9a2613036d58b1f89d1e8adc6e745c8ba"
+    },
+    {
+      "database_id": "Manufacturing_BOM(Bill_Of_Materials)_db_2",
+      "physical_database": "manufacturing-bom-db-2",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Manufacturing_BOM(Bill_Of_Materials)_db_2.txt",
+      "sha256": "ed5b2944dda61e389658210f157e6ff289fe8cdcb4ae2ba443dd3259c6c4ee67"
+    },
+    {
+      "database_id": "Manufacturing_BOM(Bill_Of_Materials)_db_3",
+      "physical_database": "manufacturing-bom-db-3",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Manufacturing_BOM(Bill_Of_Materials)_db_3.txt",
+      "sha256": "7398fba78ba7754e822aeb88c968c1647f736398ecaf0b8105a7d4d1e924c899"
+    },
+    {
+      "database_id": "Manufacturing_Production_Process",
+      "physical_database": "manufacturing-production",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Manufacturing_Production_Process.txt",
+      "sha256": "ab0e32b613d78b0de649073142f6c8b8f16ebea8044db9b1d8211152c8cfa692"
+    },
+    {
+      "database_id": "Manufacturing_Production_Process_db_0",
+      "physical_database": "manufacturing-production-db-0",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Manufacturing_Production_Process_db_0.txt",
+      "sha256": "59ef3f881ecb210f66ab0baccfe3fc9bd2b3d31b83d67a289c74a95d32fc343c"
+    },
+    {
+      "database_id": "Manufacturing_Production_Process_db_1",
+      "physical_database": "manufacturing-production-db-1",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Manufacturing_Production_Process_db_1.txt",
+      "sha256": "bfbc1b904c513b1993d3c304aaf8283e952f689303c06251437e28a495af8dd5"
+    },
+    {
+      "database_id": "Manufacturing_Production_Process_db_2",
+      "physical_database": "manufacturing-production-db-2",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Manufacturing_Production_Process_db_2.txt",
+      "sha256": "4f0a091ad572523e6ab038297a15131b02d1ee222b26a0e0e943ce0a2606f73c"
+    },
+    {
+      "database_id": "Social_Network_Twitter_db_0",
+      "physical_database": "social-network-twitter-db-0",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Social_Network_Twitter_db_0.txt",
+      "sha256": "fa2343c98791bd4b414a36bfe2b1239a8bddb9e33a8545c64f05db7c47ac856b"
+    },
+    {
+      "database_id": "Social_Network_Twitter_db_1",
+      "physical_database": "social-network-twitter-db-1",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Social_Network_Twitter_db_1.txt",
+      "sha256": "4c9f682916c295f73b46c3fc590abc224151f57d0bef07c78006f7a552969b79"
+    },
+    {
+      "database_id": "Social_Network_Twitter_db_2",
+      "physical_database": "social-network-twitter-db-2",
+      "provider": "tu-graph-partitioned",
+      "path": "prompt_schemas/Social_Network_Twitter_db_2.txt",
+      "sha256": "9f233e8c8017709ef383b7ca80b7eb18fae357bf3fe5d240ad9895157478da82"
+    },
+    {
+      "database_id": "neo4jlabs_demo_db_movies",
+      "physical_database": "movies",
+      "provider": "neo4jlabs_demo",
+      "path": "prompt_schemas/neo4jlabs_demo_db_movies.txt",
+      "sha256": "88a3830067bc8ca325514a3dbcf08197156d2f35571db6c182d258e98623dafe"
+    },
+    {
+      "database_id": "neo4jlabs_demo_db_neoflix",
+      "physical_database": "neoflix",
+      "provider": "neo4jlabs_demo",
+      "path": "prompt_schemas/neo4jlabs_demo_db_neoflix.txt",
+      "sha256": "c81e441d3fe3ab0e1bcc805c61fc0fb25fc7331492d631b14ed590522c9d93fd"
+    },
+    {
+      "database_id": "neo4jlabs_demo_db_recommendations",
+      "physical_database": "recommendations",
+      "provider": "neo4jlabs_demo",
+      "path": "prompt_schemas/neo4jlabs_demo_db_recommendations.txt",
+      "sha256": "e0821cb0b7f48c56ea5e52c3dff3487ca36b3799ac1c58fa88815df68c0dcfea"
+    }
+  ]
+}

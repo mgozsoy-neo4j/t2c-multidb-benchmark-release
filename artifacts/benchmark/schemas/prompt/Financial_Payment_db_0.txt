@@ -1,0 +1,7 @@
+Node properties:
+PaymentTransaction {transaction_id: STRING, completed_at: DATE_TIME, amount: FLOAT, created_at: DATE_TIME, currency: STRING, status: STRING, reference_number: STRING}
+AuditLog {log_id: STRING, event_type: STRING, timestamp: DATE_TIME, details: STRING}
+Relationship properties:
+
+The relationships:
+(:PaymentTransaction)-[:HasAuditLog]->(:AuditLog)

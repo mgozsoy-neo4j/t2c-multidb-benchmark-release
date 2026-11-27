@@ -1,0 +1,305 @@
+{
+  "node_labels": [
+    "Adult",
+    "Collection",
+    "Country",
+    "Genre",
+    "Keyword",
+    "Language",
+    "Movie",
+    "Package",
+    "Person",
+    "ProductionCompany",
+    "Subscription",
+    "User",
+    "Video"
+  ],
+  "relationships": [
+    {
+      "source": "Adult",
+      "target": "Country",
+      "type": "PRODUCED_IN_COUNTRY"
+    },
+    {
+      "source": "Adult",
+      "target": "Genre",
+      "type": "IN_GENRE"
+    },
+    {
+      "source": "Adult",
+      "target": "Keyword",
+      "type": "HAS_KEYWORD"
+    },
+    {
+      "source": "Adult",
+      "target": "Language",
+      "type": "ORIGINAL_LANGUAGE"
+    },
+    {
+      "source": "Adult",
+      "target": "Language",
+      "type": "SPOKEN_IN_LANGUAGE"
+    },
+    {
+      "source": "Adult",
+      "target": "ProductionCompany",
+      "type": "PRODUCED_BY"
+    },
+    {
+      "source": "Movie",
+      "target": "Collection",
+      "type": "IN_COLLECTION"
+    },
+    {
+      "source": "Movie",
+      "target": "Country",
+      "type": "PRODUCED_IN_COUNTRY"
+    },
+    {
+      "source": "Movie",
+      "target": "Genre",
+      "type": "IN_GENRE"
+    },
+    {
+      "source": "Movie",
+      "target": "Keyword",
+      "type": "HAS_KEYWORD"
+    },
+    {
+      "source": "Movie",
+      "target": "Language",
+      "type": "ORIGINAL_LANGUAGE"
+    },
+    {
+      "source": "Movie",
+      "target": "Language",
+      "type": "SPOKEN_IN_LANGUAGE"
+    },
+    {
+      "source": "Movie",
+      "target": "ProductionCompany",
+      "type": "PRODUCED_BY"
+    },
+    {
+      "source": "Package",
+      "target": "Genre",
+      "type": "PROVIDES_ACCESS_TO"
+    },
+    {
+      "source": "Person",
+      "target": "Adult",
+      "type": "CAST_FOR"
+    },
+    {
+      "source": "Person",
+      "target": "Adult",
+      "type": "CREW_FOR"
+    },
+    {
+      "source": "Person",
+      "target": "Movie",
+      "type": "CAST_FOR"
+    },
+    {
+      "source": "Person",
+      "target": "Movie",
+      "type": "CREW_FOR"
+    },
+    {
+      "source": "Person",
+      "target": "Video",
+      "type": "CAST_FOR"
+    },
+    {
+      "source": "Person",
+      "target": "Video",
+      "type": "CREW_FOR"
+    },
+    {
+      "source": "Subscription",
+      "target": "Package",
+      "type": "FOR_PACKAGE"
+    },
+    {
+      "source": "User",
+      "target": "Adult",
+      "type": "RATED"
+    },
+    {
+      "source": "User",
+      "target": "Movie",
+      "type": "RATED"
+    },
+    {
+      "source": "User",
+      "target": "Video",
+      "type": "RATED"
+    },
+    {
+      "source": "Video",
+      "target": "Collection",
+      "type": "IN_COLLECTION"
+    },
+    {
+      "source": "Video",
+      "target": "Country",
+      "type": "PRODUCED_IN_COUNTRY"
+    },
+    {
+      "source": "Video",
+      "target": "Genre",
+      "type": "IN_GENRE"
+    },
+    {
+      "source": "Video",
+      "target": "Keyword",
+      "type": "HAS_KEYWORD"
+    },
+    {
+      "source": "Video",
+      "target": "Language",
+      "type": "ORIGINAL_LANGUAGE"
+    },
+    {
+      "source": "Video",
+      "target": "Language",
+      "type": "SPOKEN_IN_LANGUAGE"
+    },
+    {
+      "source": "Video",
+      "target": "ProductionCompany",
+      "type": "PRODUCED_BY"
+    }
+  ],
+  "node_properties": {
+    "Adult": [
+      "average_vote",
+      "budget",
+      "homepage",
+      "id",
+      "imdb_id",
+      "original_language",
+      "original_title",
+      "overview",
+      "popularity",
+      "poster_path",
+      "release_date",
+      "revenue",
+      "runtime",
+      "status",
+      "tagline",
+      "title",
+      "vote_count"
+    ],
+    "Collection": [
+      "backdrop_path",
+      "id",
+      "name",
+      "poster_path"
+    ],
+    "Country": [
+      "id",
+      "name"
+    ],
+    "Genre": [
+      "id",
+      "name"
+    ],
+    "Keyword": [
+      "id",
+      "name"
+    ],
+    "Language": [
+      "id",
+      "name"
+    ],
+    "Movie": [
+      "average_vote",
+      "budget",
+      "homepage",
+      "id",
+      "imdb_id",
+      "original_language",
+      "original_title",
+      "overview",
+      "popularity",
+      "poster_path",
+      "release_date",
+      "revenue",
+      "runtime",
+      "status",
+      "tagline",
+      "title",
+      "vote_count"
+    ],
+    "Package": [
+      "duration",
+      "id",
+      "name",
+      "price"
+    ],
+    "Person": [
+      "gender",
+      "id",
+      "name",
+      "profile_path"
+    ],
+    "ProductionCompany": [
+      "id",
+      "name"
+    ],
+    "Subscription": [
+      "expiresAt",
+      "id"
+    ],
+    "User": [
+      "id"
+    ],
+    "Video": [
+      "average_vote",
+      "budget",
+      "homepage",
+      "id",
+      "imdb_id",
+      "original_language",
+      "original_title",
+      "overview",
+      "popularity",
+      "poster_path",
+      "release_date",
+      "revenue",
+      "runtime",
+      "status",
+      "tagline",
+      "title",
+      "vote_count"
+    ]
+  },
+  "relationship_properties": {
+    "CAST_FOR": [
+      "cast_id",
+      "character",
+      "credit_id",
+      "order"
+    ],
+    "CREW_FOR": [
+      "credit_id",
+      "department",
+      "job"
+    ],
+    "FOR_PACKAGE": [],
+    "HAS_KEYWORD": [],
+    "IN_COLLECTION": [],
+    "IN_GENRE": [],
+    "ORIGINAL_LANGUAGE": [],
+    "PRODUCED_BY": [],
+    "PRODUCED_IN_COUNTRY": [],
+    "PROVIDES_ACCESS_TO": [],
+    "RATED": [
+      "rating",
+      "timestamp"
+    ],
+    "SPOKEN_IN_LANGUAGE": []
+  },
+  "synonym_groups": {}
+}

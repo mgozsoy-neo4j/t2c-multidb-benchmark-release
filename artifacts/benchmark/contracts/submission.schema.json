@@ -1,0 +1,603 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MultiDB Text2Cypher system submission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "instance_id",
+    "decomposable",
+    "steps",
+    "merge_spec"
+  ],
+  "properties": {
+    "instance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decomposable": {
+      "type": "boolean"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "database_id",
+          "cypher"
+        ],
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cypher": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "merge_spec": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "order_sensitive"
+          ],
+          "properties": {
+            "type": {
+              "const": "sequential_inner_join"
+            },
+            "keys": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "join_steps": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "keys"
+                ],
+                "properties": {
+                  "keys": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            },
+            "post_merge": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "group_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "aggregates": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "fn",
+                      "source_column",
+                      "as"
+                    ],
+                    "properties": {
+                      "fn": {
+                        "enum": [
+                          "COUNT",
+                          "SUM",
+                          "AVG",
+                          "MIN",
+                          "MAX"
+                        ]
+                      },
+                      "source_column": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "as": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "distinct": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                },
+                "having": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "column",
+                        "operator",
+                        "value"
+                      ],
+                      "properties": {
+                        "column": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "operator": {
+                          "enum": [
+                            ">",
+                            ">=",
+                            "<",
+                            "<=",
+                            "=",
+                            "==",
+                            "!=",
+                            "<>"
+                          ]
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "number",
+                            "integer",
+                            "boolean"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "return": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "column",
+                          "as"
+                        ],
+                        "properties": {
+                          "column": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "as": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "distinct": {
+                  "type": "boolean"
+                },
+                "order_by": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "column",
+                      "direction"
+                    ],
+                    "properties": {
+                      "column": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "direction": {
+                        "enum": [
+                          "ASC",
+                          "DESC"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "distinct": {
+              "type": "boolean"
+            },
+            "order_by": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "column",
+                  "direction"
+                ],
+                "properties": {
+                  "column": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "direction": {
+                    "enum": [
+                      "ASC",
+                      "DESC"
+                    ]
+                  }
+                }
+              }
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "target_db_order": {
+              "type": "array",
+              "minItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "order_sensitive": {
+              "type": "boolean"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "keys"
+              ],
+              "properties": {
+                "order_sensitive": {
+                  "const": false
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "join_steps"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "target_db_order"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "join_steps",
+                "target_db_order"
+              ],
+              "properties": {
+                "order_sensitive": {
+                  "const": true
+                }
+              },
+              "not": {
+                "required": [
+                  "keys"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "keys",
+            "post_merge",
+            "order_sensitive"
+          ],
+          "properties": {
+            "type": {
+              "const": "sequential_inner_join_then_aggregate"
+            },
+            "keys": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "post_merge": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "group_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "aggregates": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "fn",
+                      "source_column",
+                      "as"
+                    ],
+                    "properties": {
+                      "fn": {
+                        "enum": [
+                          "COUNT",
+                          "SUM",
+                          "AVG",
+                          "MIN",
+                          "MAX"
+                        ]
+                      },
+                      "source_column": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "as": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "distinct": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                },
+                "having": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "column",
+                        "operator",
+                        "value"
+                      ],
+                      "properties": {
+                        "column": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "operator": {
+                          "enum": [
+                            ">",
+                            ">=",
+                            "<",
+                            "<=",
+                            "=",
+                            "==",
+                            "!=",
+                            "<>"
+                          ]
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "number",
+                            "integer",
+                            "boolean"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "return": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "column",
+                          "as"
+                        ],
+                        "properties": {
+                          "column": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "as": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "distinct": {
+                  "type": "boolean"
+                },
+                "order_by": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "column",
+                      "direction"
+                    ],
+                    "properties": {
+                      "column": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "direction": {
+                        "enum": [
+                          "ASC",
+                          "DESC"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "order_sensitive": {
+              "const": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target_db_order",
+            "propagate",
+            "order_sensitive"
+          ],
+          "properties": {
+            "type": {
+              "const": "propagate_filter"
+            },
+            "target_db_order": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "propagate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "driver_db",
+                "consumer_db",
+                "lookup_column"
+              ],
+              "properties": {
+                "driver_db": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "consumer_db": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "lookup_column": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "order_sensitive": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "intermediate_results": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "final_result": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decomposable": {
+            "const": true
+          }
+        },
+        "required": [
+          "decomposable"
+        ]
+      },
+      "then": {
+        "properties": {
+          "steps": {
+            "minItems": 2
+          },
+          "merge_spec": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "steps": {
+            "maxItems": 0
+          },
+          "merge_spec": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

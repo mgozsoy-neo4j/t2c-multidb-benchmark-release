@@ -1,0 +1,66 @@
+{
+  "node_labels": [
+    "AdministrativeArea",
+    "CoordinateSystem",
+    "GeographicZone",
+    "PointOfInterest"
+  ],
+  "relationships": [
+    {
+      "source": "AdministrativeArea",
+      "target": "GeographicZone",
+      "type": "OverlapsWith"
+    },
+    {
+      "source": "GeographicZone",
+      "target": "CoordinateSystem",
+      "type": "UsesCoordinateSystem"
+    },
+    {
+      "source": "GeographicZone",
+      "target": "PointOfInterest",
+      "type": "ContainsPoi"
+    }
+  ],
+  "node_properties": {
+    "AdministrativeArea": [
+      "AdministrativeArea_id",
+      "area_km2",
+      "code",
+      "establishment_date",
+      "governing_body",
+      "name",
+      "population"
+    ],
+    "CoordinateSystem": [
+      "CoordinateSystem_id",
+      "datum",
+      "name",
+      "srid",
+      "unit_of_measurement"
+    ],
+    "GeographicZone": [
+      "GeographicZone_id",
+      "coverage_area",
+      "description",
+      "responsible_party",
+      "zone_id",
+      "zone_type"
+    ],
+    "PointOfInterest": [
+      "PointOfInterest_id",
+      "address",
+      "capacity",
+      "category",
+      "contact_info",
+      "name",
+      "operating_hours"
+    ]
+  },
+  "relationship_properties": {
+    "ContainsPoi": [],
+    "OverlapsWith": [],
+    "UsesCoordinateSystem": []
+  },
+  "synonym_groups": {}
+}

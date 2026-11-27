@@ -1,0 +1,82 @@
+{
+  "node_labels": [
+    "ASSET",
+    "CONTRACT",
+    "LOCATION",
+    "VENDOR"
+  ],
+  "relationships": [
+    {
+      "source": "ASSET",
+      "target": "CONTRACT",
+      "type": "COVERED_BY"
+    },
+    {
+      "source": "ASSET",
+      "target": "LOCATION",
+      "type": "LOCATED_AT"
+    },
+    {
+      "source": "ASSET",
+      "target": "VENDOR",
+      "type": "OWNED_BY"
+    },
+    {
+      "source": "LOCATION",
+      "target": "ASSET",
+      "type": "HOSTS"
+    },
+    {
+      "source": "VENDOR",
+      "target": "CONTRACT",
+      "type": "PROVIDES"
+    }
+  ],
+  "node_properties": {
+    "ASSET": [
+      "asset_id",
+      "cost_center",
+      "model",
+      "purchase_date",
+      "serial_number",
+      "status"
+    ],
+    "CONTRACT": [
+      "contract_id",
+      "end_date",
+      "renewal_date",
+      "start_date",
+      "title",
+      "value"
+    ],
+    "LOCATION": [
+      "address",
+      "capacity",
+      "location_id",
+      "name",
+      "region"
+    ],
+    "VENDOR": [
+      "contact_info",
+      "name",
+      "rating",
+      "vendor_id"
+    ]
+  },
+  "relationship_properties": {
+    "COVERED_BY": [
+      "coverage_end",
+      "coverage_start"
+    ],
+    "HOSTS": [],
+    "LOCATED_AT": [
+      "installed_date",
+      "rack_position"
+    ],
+    "OWNED_BY": [
+      "purchase_order"
+    ],
+    "PROVIDES": []
+  },
+  "synonym_groups": {}
+}

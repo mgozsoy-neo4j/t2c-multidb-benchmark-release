@@ -1,0 +1,36 @@
+{
+  "node_labels": [
+    "ComplianceRule",
+    "PaymentTransaction"
+  ],
+  "relationships": [
+    {
+      "source": "PaymentTransaction",
+      "target": "ComplianceRule",
+      "type": "GovernedBy"
+    }
+  ],
+  "node_properties": {
+    "ComplianceRule": [
+      "description",
+      "effective_date",
+      "jurisdiction",
+      "monitoring_required",
+      "rule_id",
+      "rule_type"
+    ],
+    "PaymentTransaction": [
+      "amount",
+      "completed_at",
+      "created_at",
+      "currency",
+      "reference_number",
+      "status",
+      "transaction_id"
+    ]
+  },
+  "relationship_properties": {
+    "GovernedBy": []
+  },
+  "synonym_groups": {}
+}

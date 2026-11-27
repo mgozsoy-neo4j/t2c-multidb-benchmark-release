@@ -1,0 +1,64 @@
+{
+  "node_labels": [
+    "Movie",
+    "Person"
+  ],
+  "relationships": [
+    {
+      "source": "Person",
+      "target": "Movie",
+      "type": "ACTED_IN"
+    },
+    {
+      "source": "Person",
+      "target": "Movie",
+      "type": "DIRECTED"
+    },
+    {
+      "source": "Person",
+      "target": "Movie",
+      "type": "PRODUCED"
+    },
+    {
+      "source": "Person",
+      "target": "Movie",
+      "type": "REVIEWED"
+    },
+    {
+      "source": "Person",
+      "target": "Movie",
+      "type": "WROTE"
+    },
+    {
+      "source": "Person",
+      "target": "Person",
+      "type": "FOLLOWS"
+    }
+  ],
+  "node_properties": {
+    "Movie": [
+      "released",
+      "tagline",
+      "title",
+      "votes"
+    ],
+    "Person": [
+      "born",
+      "name"
+    ]
+  },
+  "relationship_properties": {
+    "ACTED_IN": [
+      "roles"
+    ],
+    "DIRECTED": [],
+    "FOLLOWS": [],
+    "PRODUCED": [],
+    "REVIEWED": [
+      "rating",
+      "summary"
+    ],
+    "WROTE": []
+  },
+  "synonym_groups": {}
+}

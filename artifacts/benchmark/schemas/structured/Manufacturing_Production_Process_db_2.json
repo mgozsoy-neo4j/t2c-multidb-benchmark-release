@@ -1,0 +1,48 @@
+{
+  "node_labels": [
+    "ManufacturingOperation",
+    "Personnel",
+    "ProductionStation"
+  ],
+  "relationships": [
+    {
+      "source": "ManufacturingOperation",
+      "target": "ProductionStation",
+      "type": "PROCESSED_AT"
+    },
+    {
+      "source": "ProductionStation",
+      "target": "Personnel",
+      "type": "OPERATED_BY"
+    }
+  ],
+  "node_properties": {
+    "ManufacturingOperation": [
+      "ManufacturingOperation_id",
+      "name",
+      "quality_specifications",
+      "resource_requirements",
+      "standard_duration"
+    ],
+    "Personnel": [
+      "Personnel_id",
+      "certifications",
+      "name",
+      "role"
+    ],
+    "ProductionStation": [
+      "ProductionStation_id",
+      "capacity_constraints",
+      "location_code",
+      "safety_protocols"
+    ]
+  },
+  "relationship_properties": {
+    "OPERATED_BY": [
+      "end_time",
+      "start_time"
+    ],
+    "PROCESSED_AT": []
+  },
+  "synonym_groups": {}
+}

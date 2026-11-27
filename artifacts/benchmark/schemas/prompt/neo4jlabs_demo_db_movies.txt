@@ -1,0 +1,13 @@
+Node properties:
+Movie {title: STRING, votes: INTEGER, tagline: STRING, released: INTEGER}
+Person {born: INTEGER, name: STRING}
+Relationship properties:
+ACTED_IN {roles: LIST}
+REVIEWED {summary: STRING, rating: INTEGER}
+The relationships:
+(:Person)-[:ACTED_IN]->(:Movie)
+(:Person)-[:DIRECTED]->(:Movie)
+(:Person)-[:PRODUCED]->(:Movie)
+(:Person)-[:WROTE]->(:Movie)
+(:Person)-[:FOLLOWS]->(:Person)
+(:Person)-[:REVIEWED]->(:Movie)

@@ -1,0 +1,9 @@
+Node properties:
+Product {revision_level: STRING, Product_id: STRING, name: STRING, description: STRING, unit_of_measure: STRING, created_date: DATE_TIME, last_modified: DATE_TIME, status: STRING}
+Material {name: STRING, Material_id: STRING, lead_time: INTEGER, specification: STRING, unit_cost: FLOAT, supplier_reference: STRING, category: STRING}
+BomVersion {status: STRING, version_number: STRING, BomVersion_id: STRING, expiration_date: DATE, effective_date: DATE}
+Relationship properties:
+ConsistsOf {unit_of_measure: STRING, sequence_number: INTEGER, alternative_flag: BOOLEAN, quantity_required: FLOAT}
+The relationships:
+(:Product)-[:ConsistsOf]->(:Material)
+(:Product)-[:HasBomVersion]->(:BomVersion)

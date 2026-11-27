@@ -1,0 +1,10 @@
+Input question:
+{{QUESTION}}
+
+Candidate Neo4j databases and their schemas:
+
+{{CANDIDATE_DATABASES}}
+
+Required response:
+Apply the system instructions to this question and these candidate schemas.
+Return only the structured JSON plan. Do not include explanatory text or Markdown.

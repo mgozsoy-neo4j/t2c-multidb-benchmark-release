@@ -1,0 +1,10 @@
+Node properties:
+USER {tweet_count: INTEGER, verified_status: BOOLEAN, user_id: STRING, following_count: INTEGER, followers_count: INTEGER, bio: STRING, created_at: DATE_TIME, display_name: STRING, username: STRING, profile_image_url: STRING}
+TWEET {created_at: DATE_TIME, like_count: INTEGER, tweet_id: STRING, is_sensitive: BOOLEAN, language: STRING, reply_count: INTEGER, content: STRING, retweet_count: INTEGER, view_count: INTEGER}
+LIST {created_at: DATE_TIME, is_private: BOOLEAN, list_id: STRING, subscriber_count: INTEGER, name: STRING, description: STRING, member_count: INTEGER}
+Relationship properties:
+ENGAGES_WITH {is_organic: BOOLEAN, engagement_type: STRING, engaged_at: DATE_TIME}
+MEMBER_OF_LIST {added_at: DATE_TIME}
+The relationships:
+(:USER)-[:ENGAGES_WITH]->(:TWEET)
+(:USER)-[:MEMBER_OF_LIST]->(:LIST)

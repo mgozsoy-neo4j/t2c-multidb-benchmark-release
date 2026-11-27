@@ -1,0 +1,7 @@
+Node properties:
+PaymentTransaction {transaction_id: STRING, completed_at: DATE_TIME, amount: FLOAT, created_at: DATE_TIME, currency: STRING, status: STRING, reference_number: STRING}
+PaymentMethod {status: STRING, masked_identifier: STRING, provider: STRING, method_id: STRING, method_type: STRING, expiry_date: DATE}
+Relationship properties:
+
+The relationships:
+(:PaymentTransaction)-[:AuthorizedBy]->(:PaymentMethod)

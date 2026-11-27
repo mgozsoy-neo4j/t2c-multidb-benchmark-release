@@ -1,0 +1,7 @@
+Node properties:
+PaymentTransaction {transaction_id: STRING, completed_at: DATE_TIME, amount: FLOAT, created_at: DATE_TIME, currency: STRING, status: STRING, reference_number: STRING}
+Customer {customer_type: STRING, kyc_status: STRING, address: STRING, name: STRING, customer_id: STRING, email: STRING, phone: STRING}
+Relationship properties:
+
+The relationships:
+(:Customer)-[:Initiates]->(:PaymentTransaction)

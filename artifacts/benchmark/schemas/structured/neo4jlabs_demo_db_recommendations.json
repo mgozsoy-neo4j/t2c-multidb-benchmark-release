@@ -1,0 +1,134 @@
+{
+  "node_labels": [
+    "Actor",
+    "Director",
+    "Genre",
+    "Movie",
+    "Person",
+    "User"
+  ],
+  "relationships": [
+    {
+      "source": "Actor",
+      "target": "Movie",
+      "type": "ACTED_IN"
+    },
+    {
+      "source": "Actor",
+      "target": "Movie",
+      "type": "DIRECTED"
+    },
+    {
+      "source": "Director",
+      "target": "Movie",
+      "type": "ACTED_IN"
+    },
+    {
+      "source": "Director",
+      "target": "Movie",
+      "type": "DIRECTED"
+    },
+    {
+      "source": "Movie",
+      "target": "Genre",
+      "type": "IN_GENRE"
+    },
+    {
+      "source": "Person",
+      "target": "Movie",
+      "type": "ACTED_IN"
+    },
+    {
+      "source": "Person",
+      "target": "Movie",
+      "type": "DIRECTED"
+    },
+    {
+      "source": "User",
+      "target": "Movie",
+      "type": "RATED"
+    }
+  ],
+  "node_properties": {
+    "Actor": [
+      "bio",
+      "born",
+      "bornIn",
+      "died",
+      "imdbId",
+      "name",
+      "poster",
+      "tmdbId",
+      "url"
+    ],
+    "Director": [
+      "bio",
+      "born",
+      "bornIn",
+      "died",
+      "imdbId",
+      "name",
+      "poster",
+      "tmdbId",
+      "url"
+    ],
+    "Genre": [
+      "name"
+    ],
+    "Movie": [
+      "budget",
+      "countries",
+      "imdbId",
+      "imdbRating",
+      "imdbVotes",
+      "languages",
+      "movieId",
+      "plot",
+      "plotEmbedding",
+      "poster",
+      "posterEmbedding",
+      "released",
+      "revenue",
+      "runtime",
+      "title",
+      "tmdbId",
+      "url",
+      "year"
+    ],
+    "Person": [
+      "bio",
+      "born",
+      "bornIn",
+      "died",
+      "imdbId",
+      "name",
+      "poster",
+      "tmdbId",
+      "url"
+    ],
+    "User": [
+      "name",
+      "userId"
+    ]
+  },
+  "relationship_properties": {
+    "ACTED_IN": [
+      "role"
+    ],
+    "DIRECTED": [
+      "role"
+    ],
+    "IN_GENRE": [],
+    "RATED": [
+      "rating",
+      "timestamp"
+    ]
+  },
+  "synonym_groups": {
+    "Person": [
+      "Actor",
+      "Director",
+      "Person"
+    ]
+  }
+}

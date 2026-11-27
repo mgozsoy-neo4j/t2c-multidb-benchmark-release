@@ -1,0 +1,11 @@
+Node properties:
+ASSET {cost_center: STRING, serial_number: STRING, model: STRING, asset_id: STRING, purchase_date: DATE, status: STRING}
+EMPLOYEE {name: STRING, role: STRING, department: STRING, email: STRING, employee_id: STRING}
+SOFTWARE_LICENSE {license_id: STRING, license_type: STRING, entitled_users: INTEGER, entitled_devices: INTEGER, expiration_date: DATE, product_name: STRING}
+Relationship properties:
+ASSIGNED_TO {assignment_date: DATE, return_date: DATE}
+LICENSED_FOR {activation_key: STRING, installation_date: DATE}
+The relationships:
+(:ASSET)-[:ASSIGNED_TO]->(:EMPLOYEE)
+(:SOFTWARE_LICENSE)-[:LICENSED_FOR]->(:ASSET)
+(:SOFTWARE_LICENSE)-[:LICENSED_FOR]->(:EMPLOYEE)

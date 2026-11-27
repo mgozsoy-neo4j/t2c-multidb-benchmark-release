@@ -1,0 +1,10 @@
+Node properties:
+Material {Material_id: STRING, lead_time: INTEGER, name: STRING, specification: STRING, unit_cost: FLOAT, supplier_reference: STRING, category: STRING}
+EngineeringChange {reason_code: STRING, implementation_deadline: DATE, approval_status: STRING, EngineeringChange_id: STRING, effective_date: DATE, description: STRING}
+Supplier {name: STRING, Supplier_id: STRING, address: STRING, contact_info: STRING}
+Relationship properties:
+SourcedFrom {minimum_order_quantity: INTEGER, contract_terms: STRING, supplier_part_number: STRING, delivery_schedule: STRING}
+ModifiedBy {change_impact_level: STRING, implementation_status: STRING, validation_requirements: STRING}
+The relationships:
+(:Material)-[:SourcedFrom]->(:Supplier)
+(:Material)-[:ModifiedBy]->(:EngineeringChange)

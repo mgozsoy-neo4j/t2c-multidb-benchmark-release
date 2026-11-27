@@ -1,0 +1,55 @@
+{
+  "node_labels": [
+    "LOCATION",
+    "MEDIA_ATTACHMENT",
+    "TWEET"
+  ],
+  "relationships": [
+    {
+      "source": "TWEET",
+      "target": "LOCATION",
+      "type": "ORIGINATES_FROM"
+    },
+    {
+      "source": "TWEET",
+      "target": "MEDIA_ATTACHMENT",
+      "type": "ATTACHES_MEDIA"
+    }
+  ],
+  "node_properties": {
+    "LOCATION": [
+      "country_code",
+      "location_id",
+      "name",
+      "woeid"
+    ],
+    "MEDIA_ATTACHMENT": [
+      "alt_text",
+      "media_id",
+      "media_type",
+      "media_url",
+      "uploaded_at"
+    ],
+    "TWEET": [
+      "content",
+      "created_at",
+      "is_sensitive",
+      "language",
+      "like_count",
+      "reply_count",
+      "retweet_count",
+      "tweet_id",
+      "view_count"
+    ]
+  },
+  "relationship_properties": {
+    "ATTACHES_MEDIA": [
+      "attached_at",
+      "position"
+    ],
+    "ORIGINATES_FROM": [
+      "geo_tagged_at"
+    ]
+  },
+  "synonym_groups": {}
+}

@@ -1,0 +1,24 @@
+Node properties:
+WorkOrder {WorkOrder_id: STRING, product_sku: STRING, quantity: FLOAT, due_date: DATE, priority_level: INTEGER, status: STRING}
+ManufacturingOperation {ManufacturingOperation_id: STRING, name: STRING, standard_duration: INTEGER, quality_specifications: STRING, resource_requirements: STRING}
+EquipmentResource {EquipmentResource_id: STRING, type: STRING, capacity_rating: FLOAT, maintenance_schedule: STRING, operational_status: STRING}
+MaterialBatch {MaterialBatch_id: STRING, quantity: FLOAT, material_type: STRING, supplier_info: STRING, quality_certificates: STRING, expiration_date: DATE}
+QualityCheckpoint {QualityCheckpoint_id: STRING, inspection_type: STRING, acceptance_criteria: STRING, frequency_requirements: STRING}
+ProductionStation {ProductionStation_id: STRING, location_code: STRING, capacity_constraints: STRING, safety_protocols: STRING}
+Product {Product_id: STRING, name: STRING, description: STRING}
+BillOfMaterials {BillOfMaterials_id: STRING, version: STRING, effective_date: DATE}
+Personnel {Personnel_id: STRING, name: STRING, role: STRING, certifications: STRING}
+Relationship properties:
+REQUIRES {quantity_required: FLOAT}
+CONSUMES {consumption_quantity: FLOAT}
+VERIFIES_AGAINST {verification_result: STRING, verified_at: DATE_TIME}
+OPERATED_BY {start_time: DATE_TIME, end_time: DATE_TIME}
+The relationships:
+(:WorkOrder)-[:TRIGGERS]->(:ManufacturingOperation)
+(:WorkOrder)-[:DEFINED_BY]->(:Product)
+(:ManufacturingOperation)-[:REQUIRES]->(:EquipmentResource)
+(:ManufacturingOperation)-[:CONSUMES]->(:MaterialBatch)
+(:ManufacturingOperation)-[:PROCESSED_AT]->(:ProductionStation)
+(:QualityCheckpoint)-[:VERIFIES_AGAINST]->(:ManufacturingOperation)
+(:ProductionStation)-[:OPERATED_BY]->(:Personnel)
+(:Product)-[:USES_BOM]->(:BillOfMaterials)

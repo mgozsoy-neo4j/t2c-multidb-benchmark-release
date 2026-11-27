@@ -1,0 +1,9 @@
+Node properties:
+ManufacturingOperation {standard_duration: INTEGER, name: STRING, ManufacturingOperation_id: STRING, quality_specifications: STRING, resource_requirements: STRING}
+ProductionStation {capacity_constraints: STRING, ProductionStation_id: STRING, location_code: STRING, safety_protocols: STRING}
+Personnel {name: STRING, role: STRING, Personnel_id: STRING, certifications: STRING}
+Relationship properties:
+OPERATED_BY {end_time: DATE_TIME, start_time: DATE_TIME}
+The relationships:
+(:ManufacturingOperation)-[:PROCESSED_AT]->(:ProductionStation)
+(:ProductionStation)-[:OPERATED_BY]->(:Personnel)

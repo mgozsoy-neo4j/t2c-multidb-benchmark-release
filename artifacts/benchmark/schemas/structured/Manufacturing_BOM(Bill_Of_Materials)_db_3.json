@@ -1,0 +1,52 @@
+{
+  "node_labels": [
+    "Assembly",
+    "ManufacturingOrder",
+    "Product"
+  ],
+  "relationships": [
+    {
+      "source": "ManufacturingOrder",
+      "target": "Assembly",
+      "type": "OrderedFor"
+    },
+    {
+      "source": "ManufacturingOrder",
+      "target": "Product",
+      "type": "OrderedFor"
+    }
+  ],
+  "node_properties": {
+    "Assembly": [
+      "Assembly_id",
+      "assembly_type",
+      "dimensions",
+      "drawing_number",
+      "name",
+      "weight"
+    ],
+    "ManufacturingOrder": [
+      "ManufacturingOrder_id",
+      "due_date",
+      "order_date",
+      "quantity",
+      "status"
+    ],
+    "Product": [
+      "Product_id",
+      "created_date",
+      "description",
+      "last_modified",
+      "name",
+      "revision_level",
+      "status",
+      "unit_of_measure"
+    ]
+  },
+  "relationship_properties": {
+    "OrderedFor": [
+      "required_quantity"
+    ]
+  },
+  "synonym_groups": {}
+}

@@ -1,0 +1,13 @@
+Node properties:
+Product {revision_level: STRING, Product_id: STRING, name: STRING, description: STRING, unit_of_measure: STRING, created_date: DATE_TIME, last_modified: DATE_TIME, status: STRING}
+Material {name: STRING, Material_id: STRING, lead_time: INTEGER, specification: STRING, unit_cost: FLOAT, supplier_reference: STRING, category: STRING}
+Assembly {name: STRING, Assembly_id: STRING, assembly_type: STRING, drawing_number: STRING, weight: FLOAT, dimensions: STRING}
+WorkCenter {name: STRING, capabilities: STRING, operating_hours: STRING, location: STRING, WorkCenter_id: STRING, capacity: FLOAT}
+Relationship properties:
+ConsistsOf {unit_of_measure: STRING, sequence_number: INTEGER, alternative_flag: BOOLEAN, quantity_required: FLOAT}
+ManufacturedAt {setup_time: FLOAT, cycle_time: FLOAT, resource_requirements: STRING, routing_sequence: INTEGER}
+The relationships:
+(:Product)-[:ConsistsOf]->(:Material)
+(:Product)-[:ConsistsOf]->(:Assembly)
+(:Product)-[:ManufacturedAt]->(:WorkCenter)
+(:Assembly)-[:ManufacturedAt]->(:WorkCenter)

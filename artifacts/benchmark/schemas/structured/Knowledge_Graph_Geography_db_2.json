@@ -1,0 +1,50 @@
+{
+  "node_labels": [
+    "AdministrativeArea",
+    "DemographicRegion",
+    "GeographicZone"
+  ],
+  "relationships": [
+    {
+      "source": "AdministrativeArea",
+      "target": "DemographicRegion",
+      "type": "ServesDemographic"
+    },
+    {
+      "source": "GeographicZone",
+      "target": "DemographicRegion",
+      "type": "ServesDemographic"
+    }
+  ],
+  "node_properties": {
+    "AdministrativeArea": [
+      "AdministrativeArea_id",
+      "area_km2",
+      "code",
+      "establishment_date",
+      "governing_body",
+      "name",
+      "population"
+    ],
+    "DemographicRegion": [
+      "DemographicRegion_id",
+      "cultural_metrics",
+      "economic_indicators",
+      "population_stats",
+      "region_name",
+      "survey_date"
+    ],
+    "GeographicZone": [
+      "GeographicZone_id",
+      "coverage_area",
+      "description",
+      "responsible_party",
+      "zone_id",
+      "zone_type"
+    ]
+  },
+  "relationship_properties": {
+    "ServesDemographic": []
+  },
+  "synonym_groups": {}
+}

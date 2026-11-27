@@ -1,0 +1,15 @@
+Node properties:
+ASSET {cost_center: STRING, serial_number: STRING, model: STRING, asset_id: STRING, purchase_date: DATE, status: STRING}
+VENDOR {name: STRING, rating: FLOAT, contact_info: STRING, vendor_id: STRING}
+LOCATION {name: STRING, address: STRING, region: STRING, location_id: STRING, capacity: INTEGER}
+CONTRACT {end_date: DATE, renewal_date: DATE, contract_id: STRING, title: STRING, value: FLOAT, start_date: DATE}
+Relationship properties:
+OWNED_BY {purchase_order: STRING}
+LOCATED_AT {installed_date: DATE, rack_position: STRING}
+COVERED_BY {coverage_start: DATE, coverage_end: DATE}
+The relationships:
+(:ASSET)-[:OWNED_BY]->(:VENDOR)
+(:ASSET)-[:LOCATED_AT]->(:LOCATION)
+(:ASSET)-[:COVERED_BY]->(:CONTRACT)
+(:VENDOR)-[:PROVIDES]->(:CONTRACT)
+(:LOCATION)-[:HOSTS]->(:ASSET)

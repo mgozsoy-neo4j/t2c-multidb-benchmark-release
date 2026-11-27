@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MultiDB Text2Cypher portable model output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decomposable",
+    "steps",
+    "merge_spec"
+  ],
+  "properties": {
+    "decomposable": {
+      "type": "boolean"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "database_id",
+          "cypher"
+        ],
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cypher": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "merge_spec": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "sequential_inner_join",
+            "sequential_inner_join_then_aggregate",
+            "propagate_filter"
+          ]
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "join_steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "keys"
+            ],
+            "properties": {
+              "keys": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "target_db_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "post_merge": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "group_by": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "aggregates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fn",
+                  "source_column",
+                  "as"
+                ],
+                "properties": {
+                  "fn": {
+                    "enum": [
+                      "COUNT",
+                      "SUM",
+                      "AVG",
+                      "MIN",
+                      "MAX"
+                    ]
+                  },
+                  "source_column": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "as": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "distinct": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "having": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operator": {
+                  "enum": [
+                    ">",
+                    ">=",
+                    "<",
+                    "<=",
+                    "=",
+                    "==",
+                    "!=",
+                    "<>"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "integer",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "return": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "column",
+                  "as"
+                ],
+                "properties": {
+                  "column": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "as": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "distinct": {
+              "type": "boolean"
+            },
+            "order_by": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "column",
+                  "direction"
+                ],
+                "properties": {
+                  "column": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "direction": {
+                    "enum": [
+                      "ASC",
+                      "DESC"
+                    ]
+                  }
+                }
+              }
+            },
+            "limit": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        },
+        "propagate": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "driver_db": {
+              "type": "string",
+              "minLength": 1
+            },
+            "consumer_db": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lookup_column": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "distinct": {
+          "type": "boolean"
+        },
+        "order_by": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "column",
+              "direction"
+            ],
+            "properties": {
+              "column": {
+                "type": "string",
+                "minLength": 1
+              },
+              "direction": {
+                "enum": [
+                  "ASC",
+                  "DESC"
+                ]
+              }
+            }
+          }
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "order_sensitive": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

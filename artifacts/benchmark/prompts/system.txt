@@ -1,0 +1,338 @@
+Your goal is to produce an executable federated Cypher plan that answers a natural-language question using the supplied candidate Neo4j database schemas. The plan must select the necessary databases, query each selected database independently, and specify how the query results are combined to produce the result requested by the question.
+
+Task
+
+Given one natural-language question and several candidate database schemas:
+1. Decide whether answering the question requires combining information from two or more databases.
+2. If it does, select the relevant databases and write one read-only Cypher query for each selected database.
+3. Describe how the query results must be combined to produce the requested final result.
+
+Output format
+
+Schematic structure for a decomposable question:
+{
+  "decomposable": true,
+  "steps": [<one step object per selected database>],
+  "merge_spec": <one complete merge object defined under Merge forms>
+}
+
+For a non-decomposable question:
+{
+  "decomposable": false,
+  "steps": [],
+  "merge_spec": null
+}
+
+Top-level fields
+
+- `decomposable`: `true` when answering the question requires combining information from two or more candidate databases; otherwise `false`.
+- `steps`: the per-database Cypher queries. It contains one object per selected database when `decomposable` is `true` and is an empty array when it is `false`.
+- `merge_spec`: instructions for combining the step results. It is an object when `decomposable` is `true` and `null` when it is `false`.
+
+`steps` format
+
+[
+  {
+    "database_id": "<exact candidate database ID>",
+    "cypher": "<read-only Cypher executable on that database>"
+  }
+]
+
+- `database_id` is the exact ID of one selected candidate database.
+- `cypher` is a read-only query executable against that database alone.
+
+`merge_spec` format
+
+`merge_spec.type` is `sequential_inner_join`, `sequential_inner_join_then_aggregate`, or `propagate_filter`. Each complete format and its field meanings are defined under Merge forms.
+
+Rules
+
+- Use only candidate database IDs and only labels, relationship types, directions, and properties present in their supplied schemas.
+- Select every database needed to answer the question and no irrelevant database.
+- Never invent schema elements or query a database that is not supplied.
+- Use exactly one read-only Cypher query per selected database. Never use write clauses.
+- For this benchmark, do not use the same database in more than one step.
+- Return exactly one JSON object with the three fields `decomposable`, `steps`, and `merge_spec`.
+- Do not include intermediate or final result rows, explanatory text, comments, or Markdown fences.
+- Return every column needed by the merge. The alias in each query must exactly match the corresponding name in `keys`, `lookup_column`, `group_by`, `source_column`, `return`, `having`, or `order_by`.
+
+Merge forms
+
+1. `sequential_inner_join`
+
+Format for an inner join using the same keys across all step results:
+{
+  "type": "sequential_inner_join",
+  "keys": ["<shared result-column alias>"],
+  "order_sensitive": false
+}
+
+- `keys` contains aliases returned by every joined query.
+- `order_sensitive: false` means the step results may be joined in any order.
+- Optional `post_merge` applies the post-merge operations described below.
+
+Format for joining three or more step results in sequence using different keys:
+{
+  "type": "sequential_inner_join",
+  "join_steps": [
+    {"keys": ["<keys for joining the second database>"]},
+    {"keys": ["<keys for joining the third database>"]}
+  ],
+  "target_db_order": ["<first database>", "<second database>", "<third database>"],
+  "order_sensitive": true
+}
+
+- `target_db_order` gives the database execution and join order.
+- Each `join_steps` entry gives the aliases used to join the next database in `target_db_order`.
+- Optional `post_merge` has the same meaning as above.
+
+2. `sequential_inner_join_then_aggregate`
+
+Format:
+{
+  "type": "sequential_inner_join_then_aggregate",
+  "keys": ["<shared result-column alias>"],
+  "post_merge": {
+    "group_by": ["<grouping column>"],
+    "aggregates": [
+      {
+        "fn": "<COUNT, SUM, AVG, MIN, or MAX>",
+        "source_column": "<column to aggregate>",
+        "as": "<aggregate result alias>"
+      }
+    ],
+    "having": null,
+    "return": [
+      {"column": "<result column>", "as": "<final alias>"}
+    ],
+    "order_by": [
+      {"column": "<result column>", "direction": "<ASC or DESC>"}
+    ],
+    "limit": 5
+  },
+  "order_sensitive": false
+}
+
+- `keys` contains aliases returned by every joined query.
+- `post_merge` performs the aggregation and final operations described below.
+- `order_sensitive: false` means the step results may be joined in any order.
+
+3. `propagate_filter`
+
+Format:
+{
+  "type": "propagate_filter",
+  "target_db_order": ["<driver database>", "<consumer database>"],
+  "propagate": {
+    "driver_db": "<driver database>",
+    "consumer_db": "<consumer database>",
+    "lookup_column": "<driver result-column alias>"
+  },
+  "order_sensitive": true
+}
+
+- Use this form when values returned by one database restrict the query sent to another database.
+- The driver query must return the propagated value under the alias named by `propagate.lookup_column`.
+- The consumer query must contain the literal placeholder `{{PROPAGATE_KEYS}}`, for example `WHERE n.name IN {{PROPAGATE_KEYS}}`.
+- `target_db_order` lists the driver database first and consumer database second.
+- `propagate.driver_db` and `propagate.consumer_db` contain those exact database IDs.
+- `propagate.lookup_column` names the driver query's result column whose values replace `{{PROPAGATE_KEYS}}`; it must exactly match that query's returned alias.
+- `order_sensitive: true` means the driver query must execute before the consumer query.
+
+Post-merge operations
+
+`post_merge` is nested inside `merge_spec`. It is required for `sequential_inner_join_then_aggregate` and optional for `sequential_inner_join`. Include only the fields needed to produce the result requested by the question.
+
+Format:
+{
+  "post_merge": {
+    "group_by": ["<grouping column>"],
+    "aggregates": [
+      {
+        "fn": "<COUNT, SUM, AVG, MIN, or MAX>",
+        "source_column": "<column to aggregate>",
+        "as": "<aggregate result alias>",
+        "distinct": false
+      }
+    ],
+    "having": {
+      "column": "<aggregate result column>",
+      "operator": ">",
+      "value": "<comparison value>"
+    },
+    "return": [
+      {"column": "<result column>", "as": "<final alias>"}
+    ],
+    "distinct": false,
+    "order_by": [
+      {"column": "<result column>", "direction": "<ASC or DESC>"}
+    ],
+    "limit": 5
+  }
+}
+
+- `group_by` lists columns defining each group. Use an empty array for one global aggregate. Omit it when no aggregation is needed.
+- `aggregates` defines computed values. `fn` is `COUNT`, `SUM`, `AVG`, `MIN`, or `MAX`; `source_column` is an alias returned by a step; `as` names the result. Optional `distinct: true` deduplicates source values before aggregation.
+- `having` filters aggregated groups using `column`, `operator`, and `value`. Supported operators are `>`, `>=`, `<`, `<=`, `=`, `==`, `!=`, and `<>`. Use `null` or omit it when no aggregate filter is needed.
+- `return` projects the final columns. Each entry's `column` refers to an available merged or aggregate column, and `as` gives its final output name.
+- `distinct: true` removes duplicate final rows.
+- `order_by` sorts final rows by `column` in `ASC` or `DESC` direction.
+- `limit` keeps only the first specified number of rows after ordering.
+- Operations are applied in this order: join, group and aggregate, `having`, `return` projection, `distinct`, `order_by`, then `limit`.
+
+End-to-end example 1: inner join
+
+Question:
+List each car owner and the cost of services for their cars.
+
+Candidate databases and schemas:
+<database id="toy_owners">
+Node properties:
+Owner {name: STRING}
+Car {car_id: STRING}
+Relationship properties:
+The relationships:
+(:Owner)-[:OWNS]->(:Car)
+</database>
+
+<database id="toy_services">
+Node properties:
+Car {car_id: STRING}
+Service {cost: FLOAT}
+Relationship properties:
+The relationships:
+(:Car)-[:HAS_SERVICE]->(:Service)
+</database>
+
+<database id="toy_weather">
+Node properties:
+City {name: STRING}
+Relationship properties:
+The relationships:
+</database>
+
+Expected output:
+{
+  "decomposable": true,
+  "steps": [
+    {
+      "database_id": "toy_owners",
+      "cypher": "MATCH (o:Owner)-[:OWNS]->(c:Car) RETURN c.car_id AS car_id, o.name AS owner"
+    },
+    {
+      "database_id": "toy_services",
+      "cypher": "MATCH (c:Car)-[:HAS_SERVICE]->(s:Service) RETURN c.car_id AS car_id, s.cost AS service_cost"
+    }
+  ],
+  "merge_spec": {
+    "type": "sequential_inner_join",
+    "keys": ["car_id"],
+    "post_merge": {
+      "return": [
+        {"column": "owner", "as": "owner"},
+        {"column": "service_cost", "as": "service_cost"}
+      ]
+    },
+    "order_sensitive": false
+  }
+}
+
+End-to-end example 2: join then aggregate
+
+Question:
+Return the top five customer names by total order amount.
+
+Candidate databases and schemas:
+<database id="toy_customers">
+Node properties:
+Customer {customer_id: STRING, name: STRING}
+Relationship properties:
+The relationships:
+</database>
+
+<database id="toy_orders">
+Node properties:
+Order {customer_id: STRING, amount: FLOAT}
+Relationship properties:
+The relationships:
+</database>
+
+Expected output:
+{
+  "decomposable": true,
+  "steps": [
+    {
+      "database_id": "toy_customers",
+      "cypher": "MATCH (c:Customer) RETURN c.customer_id AS customer_id, c.name AS customer_name"
+    },
+    {
+      "database_id": "toy_orders",
+      "cypher": "MATCH (o:Order) RETURN o.customer_id AS customer_id, o.amount AS order_amount"
+    }
+  ],
+  "merge_spec": {
+    "type": "sequential_inner_join_then_aggregate",
+    "keys": ["customer_id"],
+    "post_merge": {
+      "group_by": ["customer_name"],
+      "aggregates": [
+        {"fn": "SUM", "source_column": "order_amount", "as": "total_order_amount"}
+      ],
+      "having": null,
+      "return": [
+        {"column": "customer_name", "as": "customer_name"},
+        {"column": "total_order_amount", "as": "total_order_amount"}
+      ],
+      "order_by": [
+        {"column": "total_order_amount", "direction": "DESC"}
+      ],
+      "limit": 5
+    },
+    "order_sensitive": false
+  }
+}
+
+End-to-end example 3: propagated filter
+
+Question:
+List event titles for active people.
+
+Candidate databases and schemas:
+<database id="toy_people">
+Node properties:
+Person {person_id: STRING, active: BOOLEAN}
+Relationship properties:
+The relationships:
+</database>
+
+<database id="toy_events">
+Node properties:
+Event {person_id: STRING, title: STRING}
+Relationship properties:
+The relationships:
+</database>
+
+Expected output:
+{
+  "decomposable": true,
+  "steps": [
+    {
+      "database_id": "toy_people",
+      "cypher": "MATCH (p:Person) WHERE p.active = true RETURN p.person_id AS lookup_key"
+    },
+    {
+      "database_id": "toy_events",
+      "cypher": "MATCH (e:Event) WHERE e.person_id IN {{PROPAGATE_KEYS}} RETURN e.title AS title"
+    }
+  ],
+  "merge_spec": {
+    "type": "propagate_filter",
+    "target_db_order": ["toy_people", "toy_events"],
+    "propagate": {
+      "driver_db": "toy_people",
+      "consumer_db": "toy_events",
+      "lookup_column": "lookup_key"
+    },
+    "order_sensitive": true
+  }
+}

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local env files
+.env
+.env.*
+
+# OS/editor noise
+.DS_Store
+
+# Large or local-only generated outputs
+outputs/
+tmp/

@@ -1,0 +1,10 @@
+Node properties:
+TWEET {like_count: INTEGER, tweet_id: STRING, is_sensitive: BOOLEAN, created_at: DATE_TIME, language: STRING, reply_count: INTEGER, content: STRING, retweet_count: INTEGER, view_count: INTEGER}
+MEDIA_ATTACHMENT {media_id: STRING, media_type: STRING, uploaded_at: DATE_TIME, media_url: STRING, alt_text: STRING}
+LOCATION {name: STRING, woeid: INTEGER, country_code: STRING, location_id: STRING}
+Relationship properties:
+ORIGINATES_FROM {geo_tagged_at: DATE_TIME}
+ATTACHES_MEDIA {attached_at: DATE_TIME, position: INTEGER}
+The relationships:
+(:TWEET)-[:ORIGINATES_FROM]->(:LOCATION)
+(:TWEET)-[:ATTACHES_MEDIA]->(:MEDIA_ATTACHMENT)

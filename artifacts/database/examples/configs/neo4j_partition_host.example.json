@@ -1,0 +1,22 @@
+{
+  "grid_id": "louvain_weighted/resolution_2.0_alpha_2.0",
+  "grid_dir": "experiments/tu_graph/outputs/louvain_weighted/resolution_2.0_alpha_2.0",
+  "source_instance": {
+    "name": "tu-graph-partitioned",
+    "uri": "bolt://localhost:7687",
+    "user": "neo4j"
+  },
+  "partition_instance": {
+    "name": "tu-graph-partitioned",
+    "uri": "bolt://localhost:7687",
+    "user": "neo4j"
+  },
+  "databases": {
+    "Financial_Payment": "financial-payment",
+    "Information_Technology_IT_Asset_Management": "it-asset-management",
+    "Knowledge_Graph_Geography": "knowledge-graph-geography",
+    "Manufacturing_BOM(Bill_Of_Materials)": "manufacturing-bom",
+    "Manufacturing_Production_Process": "manufacturing-production",
+    "Social_Network_Twitter": "social-network-twitter"
+  }
+}

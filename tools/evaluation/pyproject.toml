@@ -1,0 +1,57 @@
+[project]
+name = "t2c-multidb-evaluation"
+version = "0.1.0"
+description = "Standalone evaluation and prompting tools for the multi-database Text2Cypher benchmark release"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Makbule Gulcin Ozsoy", email = "makbule.ozsoy@neo4j.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.0",
+    "pydantic>=2.0",
+    "scikit-learn>=1.5",
+    "t2c-multidb-common",
+]
+
+[project.optional-dependencies]
+evaluation = [
+    "nltk>=3.8",
+    "psutil>=5.9",
+    "rouge-score>=0.1.2",
+]
+neo4j = [
+    "neo4j>=5.0",
+    "neo4j-graphrag>=1.0",
+]
+openai = [
+    "openai>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1",
+    "pytest>=8.0",
+]
+
+[tool.uv]
+default-groups = []
+
+[tool.uv.sources]
+t2c-multidb-common = { path = "../common" }
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/t2c_multidb_evaluation"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/README.md",
+    "/pyproject.toml",
+    "/scripts",
+    "/src",
+]

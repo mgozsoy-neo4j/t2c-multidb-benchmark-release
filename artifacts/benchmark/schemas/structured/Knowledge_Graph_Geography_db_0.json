@@ -1,0 +1,51 @@
+{
+  "node_labels": [
+    "AdministrativeArea",
+    "InfrastructureNetwork",
+    "Location"
+  ],
+  "relationships": [
+    {
+      "source": "InfrastructureNetwork",
+      "target": "AdministrativeArea",
+      "type": "Spans"
+    },
+    {
+      "source": "Location",
+      "target": "AdministrativeArea",
+      "type": "LocatedIn"
+    }
+  ],
+  "node_properties": {
+    "AdministrativeArea": [
+      "AdministrativeArea_id",
+      "area_km2",
+      "code",
+      "establishment_date",
+      "governing_body",
+      "name",
+      "population"
+    ],
+    "InfrastructureNetwork": [
+      "InfrastructureNetwork_id",
+      "capacity",
+      "connectivity_map",
+      "maintenance_schedule",
+      "network_type",
+      "status"
+    ],
+    "Location": [
+      "Location_id",
+      "coordinate_system",
+      "elevation",
+      "latitude",
+      "longitude",
+      "precision_level"
+    ]
+  },
+  "relationship_properties": {
+    "LocatedIn": [],
+    "Spans": []
+  },
+  "synonym_groups": {}
+}

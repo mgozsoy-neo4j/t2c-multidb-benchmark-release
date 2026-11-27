@@ -1,0 +1,136 @@
+{
+  "node_labels": [
+    "BillOfMaterials",
+    "EquipmentResource",
+    "ManufacturingOperation",
+    "MaterialBatch",
+    "Personnel",
+    "Product",
+    "ProductionStation",
+    "QualityCheckpoint",
+    "WorkOrder"
+  ],
+  "relationships": [
+    {
+      "source": "ManufacturingOperation",
+      "target": "EquipmentResource",
+      "type": "REQUIRES"
+    },
+    {
+      "source": "ManufacturingOperation",
+      "target": "MaterialBatch",
+      "type": "CONSUMES"
+    },
+    {
+      "source": "ManufacturingOperation",
+      "target": "ProductionStation",
+      "type": "PROCESSED_AT"
+    },
+    {
+      "source": "Product",
+      "target": "BillOfMaterials",
+      "type": "USES_BOM"
+    },
+    {
+      "source": "ProductionStation",
+      "target": "Personnel",
+      "type": "OPERATED_BY"
+    },
+    {
+      "source": "QualityCheckpoint",
+      "target": "ManufacturingOperation",
+      "type": "VERIFIES_AGAINST"
+    },
+    {
+      "source": "WorkOrder",
+      "target": "ManufacturingOperation",
+      "type": "TRIGGERS"
+    },
+    {
+      "source": "WorkOrder",
+      "target": "Product",
+      "type": "DEFINED_BY"
+    }
+  ],
+  "node_properties": {
+    "BillOfMaterials": [
+      "BillOfMaterials_id",
+      "effective_date",
+      "version"
+    ],
+    "EquipmentResource": [
+      "EquipmentResource_id",
+      "capacity_rating",
+      "maintenance_schedule",
+      "operational_status",
+      "type"
+    ],
+    "ManufacturingOperation": [
+      "ManufacturingOperation_id",
+      "name",
+      "quality_specifications",
+      "resource_requirements",
+      "standard_duration"
+    ],
+    "MaterialBatch": [
+      "MaterialBatch_id",
+      "expiration_date",
+      "material_type",
+      "quality_certificates",
+      "quantity",
+      "supplier_info"
+    ],
+    "Personnel": [
+      "Personnel_id",
+      "certifications",
+      "name",
+      "role"
+    ],
+    "Product": [
+      "Product_id",
+      "description",
+      "name"
+    ],
+    "ProductionStation": [
+      "ProductionStation_id",
+      "capacity_constraints",
+      "location_code",
+      "safety_protocols"
+    ],
+    "QualityCheckpoint": [
+      "QualityCheckpoint_id",
+      "acceptance_criteria",
+      "frequency_requirements",
+      "inspection_type"
+    ],
+    "WorkOrder": [
+      "WorkOrder_id",
+      "due_date",
+      "priority_level",
+      "product_sku",
+      "quantity",
+      "status"
+    ]
+  },
+  "relationship_properties": {
+    "CONSUMES": [
+      "consumption_quantity"
+    ],
+    "DEFINED_BY": [],
+    "OPERATED_BY": [
+      "end_time",
+      "start_time"
+    ],
+    "PROCESSED_AT": [],
+    "REQUIRES": [
+      "quantity_required"
+    ],
+    "TRIGGERS": [],
+    "USES_BOM": [],
+    "VERIFIES_AGAINST": [
+      "verification_result",
+      "verified_at"
+    ]
+  },
+  "synonym_groups": {}
+}

@@ -1,0 +1,14 @@
+Node properties:
+AdministrativeArea {name: STRING, AdministrativeArea_id: STRING, area_km2: FLOAT, governing_body: STRING, population: INTEGER, establishment_date: DATE, code: STRING}
+PointOfInterest {name: STRING, PointOfInterest_id: STRING, address: STRING, operating_hours: STRING, contact_info: STRING, category: STRING, capacity: STRING}
+GeographicZone {zone_id: STRING, coverage_area: STRING, GeographicZone_id: STRING, description: STRING, zone_type: STRING, responsible_party: STRING}
+CoordinateSystem {name: STRING, datum: STRING, unit_of_measurement: STRING, CoordinateSystem_id: STRING, srid: INTEGER}
+Relationship properties:
+
+The relationships:
+(:AdministrativeArea)-[:ContainsPoi]->(:PointOfInterest)
+(:AdministrativeArea)-[:OverlapsWith]->(:AdministrativeArea)
+(:AdministrativeArea)-[:OverlapsWith]->(:GeographicZone)
+(:GeographicZone)-[:OverlapsWith]->(:AdministrativeArea)
+(:GeographicZone)-[:OverlapsWith]->(:GeographicZone)
+(:GeographicZone)-[:UsesCoordinateSystem]->(:CoordinateSystem)

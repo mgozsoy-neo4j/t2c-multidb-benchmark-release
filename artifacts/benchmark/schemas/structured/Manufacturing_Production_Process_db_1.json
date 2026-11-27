@@ -1,0 +1,58 @@
+{
+  "node_labels": [
+    "BillOfMaterials",
+    "ManufacturingOperation",
+    "Product",
+    "WorkOrder"
+  ],
+  "relationships": [
+    {
+      "source": "Product",
+      "target": "BillOfMaterials",
+      "type": "USES_BOM"
+    },
+    {
+      "source": "WorkOrder",
+      "target": "ManufacturingOperation",
+      "type": "TRIGGERS"
+    },
+    {
+      "source": "WorkOrder",
+      "target": "Product",
+      "type": "DEFINED_BY"
+    }
+  ],
+  "node_properties": {
+    "BillOfMaterials": [
+      "BillOfMaterials_id",
+      "effective_date",
+      "version"
+    ],
+    "ManufacturingOperation": [
+      "ManufacturingOperation_id",
+      "name",
+      "quality_specifications",
+      "resource_requirements",
+      "standard_duration"
+    ],
+    "Product": [
+      "Product_id",
+      "description",
+      "name"
+    ],
+    "WorkOrder": [
+      "WorkOrder_id",
+      "due_date",
+      "priority_level",
+      "product_sku",
+      "quantity",
+      "status"
+    ]
+  },
+  "relationship_properties": {
+    "DEFINED_BY": [],
+    "TRIGGERS": [],
+    "USES_BOM": []
+  },
+  "synonym_groups": {}
+}

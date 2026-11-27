@@ -1,0 +1,17 @@
+{
+  "input": "path/to/source_dataset.json",
+  "output_dir": "path/to/output/louvain_weighted_resolution_2_0_alpha_2_0",
+  "strategy": {
+    "type": "louvain",
+    "resolution": 2.0,
+    "alpha": 2.0,
+    "weights_from": "path/to/workload_dataset.json"
+  },
+  "schema_key": "schema",
+  "cypher_key": "cypher",
+  "question_key": "question",
+  "database_key": "database",
+  "steps": "both",
+  "prune_single_partition_rows": true,
+  "validate_answerability": true
+}

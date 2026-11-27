@@ -1,0 +1,7 @@
+Node properties:
+Location {Location_id: STRING, elevation: FLOAT, precision_level: STRING, coordinate_system: STRING, latitude: FLOAT, longitude: FLOAT}
+CoordinateSystem {datum: STRING, name: STRING, unit_of_measurement: STRING, CoordinateSystem_id: STRING, srid: INTEGER}
+Relationship properties:
+
+The relationships:
+(:Location)-[:UsesCoordinateSystem]->(:CoordinateSystem)

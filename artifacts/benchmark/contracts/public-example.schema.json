@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MultiDB Text2Cypher public example",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "instance_id",
+    "question",
+    "benchmark_group",
+    "data_source",
+    "difficulty",
+    "candidate_schema_ids"
+  ],
+  "properties": {
+    "instance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "benchmark_group": {
+      "enum": [
+        "G1",
+        "G2",
+        "G3"
+      ]
+    },
+    "data_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "difficulty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_schema_ids": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

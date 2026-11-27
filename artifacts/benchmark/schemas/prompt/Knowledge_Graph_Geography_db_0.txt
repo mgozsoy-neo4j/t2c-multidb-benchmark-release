@@ -1,0 +1,9 @@
+Node properties:
+Location {Location_id: STRING, elevation: FLOAT, precision_level: STRING, coordinate_system: STRING, latitude: FLOAT, longitude: FLOAT}
+AdministrativeArea {name: STRING, AdministrativeArea_id: STRING, area_km2: FLOAT, governing_body: STRING, population: INTEGER, establishment_date: DATE, code: STRING}
+InfrastructureNetwork {InfrastructureNetwork_id: STRING, maintenance_schedule: STRING, connectivity_map: STRING, network_type: STRING, capacity: STRING, status: STRING}
+Relationship properties:
+
+The relationships:
+(:Location)-[:LocatedIn]->(:AdministrativeArea)
+(:InfrastructureNetwork)-[:Spans]->(:AdministrativeArea)

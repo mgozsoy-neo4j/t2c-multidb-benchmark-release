@@ -1,0 +1,34 @@
+{
+  "node_labels": [
+    "CoordinateSystem",
+    "Location"
+  ],
+  "relationships": [
+    {
+      "source": "Location",
+      "target": "CoordinateSystem",
+      "type": "UsesCoordinateSystem"
+    }
+  ],
+  "node_properties": {
+    "CoordinateSystem": [
+      "CoordinateSystem_id",
+      "datum",
+      "name",
+      "srid",
+      "unit_of_measurement"
+    ],
+    "Location": [
+      "Location_id",
+      "coordinate_system",
+      "elevation",
+      "latitude",
+      "longitude",
+      "precision_level"
+    ]
+  },
+  "relationship_properties": {
+    "UsesCoordinateSystem": []
+  },
+  "synonym_groups": {}
+}

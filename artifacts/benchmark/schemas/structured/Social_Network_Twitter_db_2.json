@@ -1,0 +1,64 @@
+{
+  "node_labels": [
+    "LIST",
+    "TWEET",
+    "USER"
+  ],
+  "relationships": [
+    {
+      "source": "USER",
+      "target": "LIST",
+      "type": "MEMBER_OF_LIST"
+    },
+    {
+      "source": "USER",
+      "target": "TWEET",
+      "type": "ENGAGES_WITH"
+    }
+  ],
+  "node_properties": {
+    "LIST": [
+      "created_at",
+      "description",
+      "is_private",
+      "list_id",
+      "member_count",
+      "name",
+      "subscriber_count"
+    ],
+    "TWEET": [
+      "content",
+      "created_at",
+      "is_sensitive",
+      "language",
+      "like_count",
+      "reply_count",
+      "retweet_count",
+      "tweet_id",
+      "view_count"
+    ],
+    "USER": [
+      "bio",
+      "created_at",
+      "display_name",
+      "followers_count",
+      "following_count",
+      "profile_image_url",
+      "tweet_count",
+      "user_id",
+      "username",
+      "verified_status"
+    ]
+  },
+  "relationship_properties": {
+    "ENGAGES_WITH": [
+      "engaged_at",
+      "engagement_type",
+      "is_organic"
+    ],
+    "MEMBER_OF_LIST": [
+      "added_at"
+    ]
+  },
+  "synonym_groups": {}
+}

@@ -1,0 +1,13 @@
+Node properties:
+ManufacturingOperation {standard_duration: INTEGER, name: STRING, ManufacturingOperation_id: STRING, quality_specifications: STRING, resource_requirements: STRING}
+EquipmentResource {maintenance_schedule: STRING, operational_status: STRING, EquipmentResource_id: STRING, type: STRING, capacity_rating: FLOAT}
+MaterialBatch {material_type: STRING, MaterialBatch_id: STRING, supplier_info: STRING, quantity: FLOAT, quality_certificates: STRING, expiration_date: DATE}
+QualityCheckpoint {frequency_requirements: STRING, QualityCheckpoint_id: STRING, inspection_type: STRING, acceptance_criteria: STRING}
+Relationship properties:
+REQUIRES {quantity_required: FLOAT}
+CONSUMES {consumption_quantity: FLOAT}
+VERIFIES_AGAINST {verification_result: STRING, verified_at: DATE_TIME}
+The relationships:
+(:ManufacturingOperation)-[:REQUIRES]->(:EquipmentResource)
+(:ManufacturingOperation)-[:CONSUMES]->(:MaterialBatch)
+(:QualityCheckpoint)-[:VERIFIES_AGAINST]->(:ManufacturingOperation)

@@ -1,0 +1,7 @@
+Node properties:
+PaymentTransaction {transaction_id: STRING, completed_at: DATE_TIME, amount: FLOAT, created_at: DATE_TIME, currency: STRING, status: STRING, reference_number: STRING}
+Account {currency: STRING, status: STRING, account_type: STRING, account_id: STRING, last_activity: DATE_TIME, balance: FLOAT, opened_date: DATE}
+Relationship properties:
+
+The relationships:
+(:PaymentTransaction)-[:FundsFrom]->(:Account)

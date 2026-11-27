@@ -1,0 +1,58 @@
+{
+  "node_labels": [
+    "EngineeringChange",
+    "Material",
+    "Supplier"
+  ],
+  "relationships": [
+    {
+      "source": "Material",
+      "target": "EngineeringChange",
+      "type": "ModifiedBy"
+    },
+    {
+      "source": "Material",
+      "target": "Supplier",
+      "type": "SourcedFrom"
+    }
+  ],
+  "node_properties": {
+    "EngineeringChange": [
+      "EngineeringChange_id",
+      "approval_status",
+      "description",
+      "effective_date",
+      "implementation_deadline",
+      "reason_code"
+    ],
+    "Material": [
+      "Material_id",
+      "category",
+      "lead_time",
+      "name",
+      "specification",
+      "supplier_reference",
+      "unit_cost"
+    ],
+    "Supplier": [
+      "Supplier_id",
+      "address",
+      "contact_info",
+      "name"
+    ]
+  },
+  "relationship_properties": {
+    "ModifiedBy": [
+      "change_impact_level",
+      "implementation_status",
+      "validation_requirements"
+    ],
+    "SourcedFrom": [
+      "contract_terms",
+      "delivery_schedule",
+      "minimum_order_quantity",
+      "supplier_part_number"
+    ]
+  },
+  "synonym_groups": {}
+}

@@ -1,0 +1,59 @@
+{
+  "node_labels": [
+    "HASHTAG",
+    "TREND",
+    "TWEET"
+  ],
+  "relationships": [
+    {
+      "source": "HASHTAG",
+      "target": "TREND",
+      "type": "BELONGS_TO_TREND"
+    },
+    {
+      "source": "TWEET",
+      "target": "HASHTAG",
+      "type": "CONTAINS_HASHTAG"
+    }
+  ],
+  "node_properties": {
+    "HASHTAG": [
+      "first_used_at",
+      "hashtag_id",
+      "tag_text",
+      "usage_count"
+    ],
+    "TREND": [
+      "location",
+      "name",
+      "promoted_content",
+      "query",
+      "trend_id",
+      "tweet_volume",
+      "updated_at",
+      "url"
+    ],
+    "TWEET": [
+      "content",
+      "created_at",
+      "is_sensitive",
+      "language",
+      "like_count",
+      "reply_count",
+      "retweet_count",
+      "tweet_id",
+      "view_count"
+    ]
+  },
+  "relationship_properties": {
+    "BELONGS_TO_TREND": [
+      "rank_position",
+      "trend_score"
+    ],
+    "CONTAINS_HASHTAG": [
+      "is_promoted",
+      "position_in_tweet"
+    ]
+  },
+  "synonym_groups": {}
+}

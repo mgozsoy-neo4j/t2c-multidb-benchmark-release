@@ -1,0 +1,32 @@
+Node properties:
+Product {Product_id: STRING, name: STRING, description: STRING, revision_level: STRING, status: STRING, unit_of_measure: STRING, created_date: DATE_TIME, last_modified: DATE_TIME}
+Material {Material_id: STRING, name: STRING, supplier_reference: STRING, specification: STRING, unit_cost: FLOAT, lead_time: INTEGER, category: STRING}
+Assembly {Assembly_id: STRING, name: STRING, drawing_number: STRING, weight: FLOAT, dimensions: STRING, assembly_type: STRING}
+WorkCenter {WorkCenter_id: STRING, name: STRING, capacity: FLOAT, location: STRING, operating_hours: STRING, capabilities: STRING}
+EngineeringChange {EngineeringChange_id: STRING, reason_code: STRING, approval_status: STRING, implementation_deadline: DATE, description: STRING, effective_date: DATE}
+Supplier {Supplier_id: STRING, name: STRING, contact_info: STRING, address: STRING}
+BomVersion {BomVersion_id: STRING, status: STRING, version_number: STRING, expiration_date: DATE, effective_date: DATE}
+ManufacturingOrder {ManufacturingOrder_id: STRING, status: STRING, order_date: DATE, quantity: INTEGER, due_date: DATE}
+Relationship properties:
+ConsistsOf {unit_of_measure: STRING, quantity_required: FLOAT, sequence_number: INTEGER, alternative_flag: BOOLEAN}
+ManufacturedAt {routing_sequence: INTEGER, setup_time: FLOAT, cycle_time: FLOAT, resource_requirements: STRING}
+SubstitutesFor {substitution_reason: STRING, approval_level: STRING, priority_ranking: INTEGER}
+ModifiedBy {change_impact_level: STRING, implementation_status: STRING, validation_requirements: STRING}
+SourcedFrom {supplier_part_number: STRING, contract_terms: STRING, minimum_order_quantity: INTEGER, delivery_schedule: STRING}
+OrderedFor {required_quantity: INTEGER}
+The relationships:
+(:Product)-[:ConsistsOf]->(:Material)
+(:Product)-[:ConsistsOf]->(:Assembly)
+(:Product)-[:ManufacturedAt]->(:WorkCenter)
+(:Product)-[:ModifiedBy]->(:EngineeringChange)
+(:Product)-[:HasBomVersion]->(:BomVersion)
+(:Product)-[:SubstitutesFor]->(:Product)
+(:Material)-[:SourcedFrom]->(:Supplier)
+(:Material)-[:ModifiedBy]->(:EngineeringChange)
+(:Material)-[:SubstitutesFor]->(:Material)
+(:Assembly)-[:ManufacturedAt]->(:WorkCenter)
+(:Assembly)-[:HasBomVersion]->(:BomVersion)
+(:Assembly)-[:SubstitutesFor]->(:Assembly)
+(:Assembly)-[:ModifiedBy]->(:EngineeringChange)
+(:ManufacturingOrder)-[:OrderedFor]->(:Assembly)
+(:ManufacturingOrder)-[:OrderedFor]->(:Product)

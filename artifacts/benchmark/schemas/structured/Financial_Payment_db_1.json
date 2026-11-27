@@ -1,0 +1,37 @@
+{
+  "node_labels": [
+    "Account",
+    "PaymentTransaction"
+  ],
+  "relationships": [
+    {
+      "source": "PaymentTransaction",
+      "target": "Account",
+      "type": "FundsFrom"
+    }
+  ],
+  "node_properties": {
+    "Account": [
+      "account_id",
+      "account_type",
+      "balance",
+      "currency",
+      "last_activity",
+      "opened_date",
+      "status"
+    ],
+    "PaymentTransaction": [
+      "amount",
+      "completed_at",
+      "created_at",
+      "currency",
+      "reference_number",
+      "status",
+      "transaction_id"
+    ]
+  },
+  "relationship_properties": {
+    "FundsFrom": []
+  },
+  "synonym_groups": {}
+}

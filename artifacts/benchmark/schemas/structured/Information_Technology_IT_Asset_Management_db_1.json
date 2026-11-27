@@ -1,0 +1,55 @@
+{
+  "node_labels": [
+    "ASSET",
+    "EMPLOYEE",
+    "SOFTWARE_LICENSE"
+  ],
+  "relationships": [
+    {
+      "source": "ASSET",
+      "target": "EMPLOYEE",
+      "type": "ASSIGNED_TO"
+    },
+    {
+      "source": "SOFTWARE_LICENSE",
+      "target": "EMPLOYEE",
+      "type": "LICENSED_FOR"
+    }
+  ],
+  "node_properties": {
+    "ASSET": [
+      "asset_id",
+      "cost_center",
+      "model",
+      "purchase_date",
+      "serial_number",
+      "status"
+    ],
+    "EMPLOYEE": [
+      "department",
+      "email",
+      "employee_id",
+      "name",
+      "role"
+    ],
+    "SOFTWARE_LICENSE": [
+      "entitled_devices",
+      "entitled_users",
+      "expiration_date",
+      "license_id",
+      "license_type",
+      "product_name"
+    ]
+  },
+  "relationship_properties": {
+    "ASSIGNED_TO": [
+      "assignment_date",
+      "return_date"
+    ],
+    "LICENSED_FOR": [
+      "activation_key",
+      "installation_date"
+    ]
+  },
+  "synonym_groups": {}
+}

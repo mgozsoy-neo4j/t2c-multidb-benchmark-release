@@ -1,0 +1,204 @@
+{
+  "node_labels": [
+    "Assembly",
+    "BomVersion",
+    "EngineeringChange",
+    "ManufacturingOrder",
+    "Material",
+    "Product",
+    "Supplier",
+    "WorkCenter"
+  ],
+  "relationships": [
+    {
+      "source": "Assembly",
+      "target": "Assembly",
+      "type": "ConsistsOf"
+    },
+    {
+      "source": "Assembly",
+      "target": "Assembly",
+      "type": "SubstitutesFor"
+    },
+    {
+      "source": "Assembly",
+      "target": "BomVersion",
+      "type": "HasBomVersion"
+    },
+    {
+      "source": "Assembly",
+      "target": "EngineeringChange",
+      "type": "ModifiedBy"
+    },
+    {
+      "source": "Assembly",
+      "target": "Material",
+      "type": "ConsistsOf"
+    },
+    {
+      "source": "Assembly",
+      "target": "Product",
+      "type": "ConsistsOf"
+    },
+    {
+      "source": "Assembly",
+      "target": "WorkCenter",
+      "type": "ManufacturedAt"
+    },
+    {
+      "source": "ManufacturingOrder",
+      "target": "Assembly",
+      "type": "OrderedFor"
+    },
+    {
+      "source": "ManufacturingOrder",
+      "target": "Product",
+      "type": "OrderedFor"
+    },
+    {
+      "source": "Material",
+      "target": "EngineeringChange",
+      "type": "ModifiedBy"
+    },
+    {
+      "source": "Material",
+      "target": "Material",
+      "type": "SubstitutesFor"
+    },
+    {
+      "source": "Material",
+      "target": "Supplier",
+      "type": "SourcedFrom"
+    },
+    {
+      "source": "Product",
+      "target": "Assembly",
+      "type": "ConsistsOf"
+    },
+    {
+      "source": "Product",
+      "target": "BomVersion",
+      "type": "HasBomVersion"
+    },
+    {
+      "source": "Product",
+      "target": "EngineeringChange",
+      "type": "ModifiedBy"
+    },
+    {
+      "source": "Product",
+      "target": "Material",
+      "type": "ConsistsOf"
+    },
+    {
+      "source": "Product",
+      "target": "Product",
+      "type": "SubstitutesFor"
+    },
+    {
+      "source": "Product",
+      "target": "WorkCenter",
+      "type": "ManufacturedAt"
+    }
+  ],
+  "node_properties": {
+    "Assembly": [
+      "Assembly_id",
+      "assembly_type",
+      "dimensions",
+      "drawing_number",
+      "name",
+      "weight"
+    ],
+    "BomVersion": [
+      "BomVersion_id",
+      "effective_date",
+      "expiration_date",
+      "status",
+      "version_number"
+    ],
+    "EngineeringChange": [
+      "EngineeringChange_id",
+      "approval_status",
+      "description",
+      "effective_date",
+      "implementation_deadline",
+      "reason_code"
+    ],
+    "ManufacturingOrder": [
+      "ManufacturingOrder_id",
+      "due_date",
+      "order_date",
+      "quantity",
+      "status"
+    ],
+    "Material": [
+      "Material_id",
+      "category",
+      "lead_time",
+      "name",
+      "specification",
+      "supplier_reference",
+      "unit_cost"
+    ],
+    "Product": [
+      "Product_id",
+      "created_date",
+      "description",
+      "last_modified",
+      "name",
+      "revision_level",
+      "status",
+      "unit_of_measure"
+    ],
+    "Supplier": [
+      "Supplier_id",
+      "address",
+      "contact_info",
+      "name"
+    ],
+    "WorkCenter": [
+      "WorkCenter_id",
+      "capabilities",
+      "capacity",
+      "location",
+      "name",
+      "operating_hours"
+    ]
+  },
+  "relationship_properties": {
+    "ConsistsOf": [
+      "alternative_flag",
+      "quantity_required",
+      "sequence_number",
+      "unit_of_measure"
+    ],
+    "HasBomVersion": [],
+    "ManufacturedAt": [
+      "cycle_time",
+      "resource_requirements",
+      "routing_sequence",
+      "setup_time"
+    ],
+    "ModifiedBy": [
+      "change_impact_level",
+      "implementation_status",
+      "validation_requirements"
+    ],
+    "OrderedFor": [
+      "required_quantity"
+    ],
+    "SourcedFrom": [
+      "contract_terms",
+      "delivery_schedule",
+      "minimum_order_quantity",
+      "supplier_part_number"
+    ],
+    "SubstitutesFor": [
+      "approval_level",
+      "priority_ranking",
+      "substitution_reason"
+    ]
+  },
+  "synonym_groups": {}
+}

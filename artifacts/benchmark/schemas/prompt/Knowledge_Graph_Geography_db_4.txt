@@ -1,0 +1,7 @@
+Node properties:
+AdministrativeArea {name: STRING, AdministrativeArea_id: STRING, area_km2: FLOAT, governing_body: STRING, population: INTEGER, establishment_date: DATE, code: STRING}
+PointOfInterest {name: STRING, PointOfInterest_id: STRING, address: STRING, operating_hours: STRING, contact_info: STRING, category: STRING, capacity: STRING}
+Relationship properties:
+
+The relationships:
+(:AdministrativeArea)-[:ContainsPoi]->(:PointOfInterest)

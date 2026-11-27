@@ -1,0 +1,7 @@
+Node properties:
+PaymentTransaction {transaction_id: STRING, completed_at: DATE_TIME, amount: FLOAT, created_at: DATE_TIME, currency: STRING, status: STRING, reference_number: STRING}
+ComplianceRule {rule_id: STRING, rule_type: STRING, monitoring_required: BOOLEAN, jurisdiction: STRING, effective_date: DATE, description: STRING}
+Relationship properties:
+
+The relationships:
+(:PaymentTransaction)-[:GovernedBy]->(:ComplianceRule)

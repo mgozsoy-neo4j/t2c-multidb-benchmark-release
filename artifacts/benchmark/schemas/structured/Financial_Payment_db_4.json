@@ -1,0 +1,35 @@
+{
+  "node_labels": [
+    "Merchant",
+    "PaymentTransaction"
+  ],
+  "relationships": [
+    {
+      "source": "PaymentTransaction",
+      "target": "Merchant",
+      "type": "ProcessedFor"
+    }
+  ],
+  "node_properties": {
+    "Merchant": [
+      "business_name",
+      "category_code",
+      "contract_terms",
+      "merchant_id",
+      "status"
+    ],
+    "PaymentTransaction": [
+      "amount",
+      "completed_at",
+      "created_at",
+      "currency",
+      "reference_number",
+      "status",
+      "transaction_id"
+    ]
+  },
+  "relationship_properties": {
+    "ProcessedFor": []
+  },
+  "synonym_groups": {}
+}

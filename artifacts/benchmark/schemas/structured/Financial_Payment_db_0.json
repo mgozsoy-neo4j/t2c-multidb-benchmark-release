@@ -1,0 +1,34 @@
+{
+  "node_labels": [
+    "AuditLog",
+    "PaymentTransaction"
+  ],
+  "relationships": [
+    {
+      "source": "PaymentTransaction",
+      "target": "AuditLog",
+      "type": "HasAuditLog"
+    }
+  ],
+  "node_properties": {
+    "AuditLog": [
+      "details",
+      "event_type",
+      "log_id",
+      "timestamp"
+    ],
+    "PaymentTransaction": [
+      "amount",
+      "completed_at",
+      "created_at",
+      "currency",
+      "reference_number",
+      "status",
+      "transaction_id"
+    ]
+  },
+  "relationship_properties": {
+    "HasAuditLog": []
+  },
+  "synonym_groups": {}
+}

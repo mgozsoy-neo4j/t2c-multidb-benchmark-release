@@ -1,0 +1,9 @@
+Node properties:
+Product {revision_level: STRING, Product_id: STRING, name: STRING, description: STRING, unit_of_measure: STRING, created_date: DATE_TIME, last_modified: DATE_TIME, status: STRING}
+Assembly {name: STRING, Assembly_id: STRING, assembly_type: STRING, drawing_number: STRING, weight: FLOAT, dimensions: STRING}
+ManufacturingOrder {status: STRING, due_date: DATE, order_date: DATE, quantity: INTEGER, ManufacturingOrder_id: STRING}
+Relationship properties:
+OrderedFor {required_quantity: INTEGER}
+The relationships:
+(:ManufacturingOrder)-[:OrderedFor]->(:Assembly)
+(:ManufacturingOrder)-[:OrderedFor]->(:Product)

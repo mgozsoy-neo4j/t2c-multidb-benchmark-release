@@ -1,0 +1,36 @@
+{
+  "node_labels": [
+    "PaymentMethod",
+    "PaymentTransaction"
+  ],
+  "relationships": [
+    {
+      "source": "PaymentTransaction",
+      "target": "PaymentMethod",
+      "type": "AuthorizedBy"
+    }
+  ],
+  "node_properties": {
+    "PaymentMethod": [
+      "expiry_date",
+      "masked_identifier",
+      "method_id",
+      "method_type",
+      "provider",
+      "status"
+    ],
+    "PaymentTransaction": [
+      "amount",
+      "completed_at",
+      "created_at",
+      "currency",
+      "reference_number",
+      "status",
+      "transaction_id"
+    ]
+  },
+  "relationship_properties": {
+    "AuthorizedBy": []
+  },
+  "synonym_groups": {}
+}

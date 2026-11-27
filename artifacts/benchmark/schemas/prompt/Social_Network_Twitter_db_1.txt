@@ -1,0 +1,10 @@
+Node properties:
+TWEET {like_count: INTEGER, tweet_id: STRING, is_sensitive: BOOLEAN, created_at: DATE_TIME, language: STRING, reply_count: INTEGER, content: STRING, retweet_count: INTEGER, view_count: INTEGER}
+HASHTAG {hashtag_id: STRING, usage_count: INTEGER, tag_text: STRING, first_used_at: DATE_TIME}
+TREND {promoted_content: BOOLEAN, tweet_volume: INTEGER, updated_at: DATE_TIME, query: STRING, trend_id: STRING, name: STRING, location: STRING, url: STRING}
+Relationship properties:
+CONTAINS_HASHTAG {position_in_tweet: INTEGER, is_promoted: BOOLEAN}
+BELONGS_TO_TREND {trend_score: FLOAT, rank_position: INTEGER}
+The relationships:
+(:TWEET)-[:CONTAINS_HASHTAG]->(:HASHTAG)
+(:HASHTAG)-[:BELONGS_TO_TREND]->(:TREND)

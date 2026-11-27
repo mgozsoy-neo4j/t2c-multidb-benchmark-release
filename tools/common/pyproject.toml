@@ -1,0 +1,36 @@
+[project]
+name = "t2c-multidb-common"
+version = "0.1.0"
+description = "Shared support modules for the multi-database Text2Cypher benchmark release tools"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Makbule Gulcin Ozsoy", email = "makbule.ozsoy@neo4j.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1",
+    "pytest>=8.0",
+]
+
+[tool.uv]
+default-groups = []
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/t2c_multidb_common"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/README.md",
+    "/pyproject.toml",
+    "/src",
+]

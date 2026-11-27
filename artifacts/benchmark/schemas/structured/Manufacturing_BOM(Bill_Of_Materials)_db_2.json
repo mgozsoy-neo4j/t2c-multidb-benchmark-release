@@ -1,0 +1,57 @@
+{
+  "node_labels": [
+    "BomVersion",
+    "Material",
+    "Product"
+  ],
+  "relationships": [
+    {
+      "source": "Product",
+      "target": "BomVersion",
+      "type": "HasBomVersion"
+    },
+    {
+      "source": "Product",
+      "target": "Material",
+      "type": "ConsistsOf"
+    }
+  ],
+  "node_properties": {
+    "BomVersion": [
+      "BomVersion_id",
+      "effective_date",
+      "expiration_date",
+      "status",
+      "version_number"
+    ],
+    "Material": [
+      "Material_id",
+      "category",
+      "lead_time",
+      "name",
+      "specification",
+      "supplier_reference",
+      "unit_cost"
+    ],
+    "Product": [
+      "Product_id",
+      "created_date",
+      "description",
+      "last_modified",
+      "name",
+      "revision_level",
+      "status",
+      "unit_of_measure"
+    ]
+  },
+  "relationship_properties": {
+    "ConsistsOf": [
+      "alternative_flag",
+      "quantity_required",
+      "sequence_number",
+      "unit_of_measure"
+    ],
+    "HasBomVersion": []
+  },
+  "synonym_groups": {}
+}

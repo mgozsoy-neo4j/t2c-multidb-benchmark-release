@@ -1,0 +1,7 @@
+Node properties:
+PaymentTransaction {transaction_id: STRING, completed_at: DATE_TIME, amount: FLOAT, created_at: DATE_TIME, currency: STRING, status: STRING, reference_number: STRING}
+Merchant {status: STRING, business_name: STRING, contract_terms: STRING, merchant_id: STRING, category_code: STRING}
+Relationship properties:
+
+The relationships:
+(:PaymentTransaction)-[:ProcessedFor]->(:Merchant)

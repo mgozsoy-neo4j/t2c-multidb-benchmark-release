@@ -1,0 +1,7 @@
+Node properties:
+PaymentTransaction {transaction_id: STRING, completed_at: DATE_TIME, amount: FLOAT, created_at: DATE_TIME, currency: STRING, status: STRING, reference_number: STRING}
+RiskAssessment {score: INTEGER, risk_level: STRING, assessment_id: STRING, assessed_at: DATE_TIME}
+Relationship properties:
+
+The relationships:
+(:PaymentTransaction)-[:HasRiskAssessment]->(:RiskAssessment)

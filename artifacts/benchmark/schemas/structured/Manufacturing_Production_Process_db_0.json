@@ -1,0 +1,68 @@
+{
+  "node_labels": [
+    "EquipmentResource",
+    "ManufacturingOperation",
+    "MaterialBatch",
+    "QualityCheckpoint"
+  ],
+  "relationships": [
+    {
+      "source": "ManufacturingOperation",
+      "target": "EquipmentResource",
+      "type": "REQUIRES"
+    },
+    {
+      "source": "ManufacturingOperation",
+      "target": "MaterialBatch",
+      "type": "CONSUMES"
+    },
+    {
+      "source": "QualityCheckpoint",
+      "target": "ManufacturingOperation",
+      "type": "VERIFIES_AGAINST"
+    }
+  ],
+  "node_properties": {
+    "EquipmentResource": [
+      "EquipmentResource_id",
+      "capacity_rating",
+      "maintenance_schedule",
+      "operational_status",
+      "type"
+    ],
+    "ManufacturingOperation": [
+      "ManufacturingOperation_id",
+      "name",
+      "quality_specifications",
+      "resource_requirements",
+      "standard_duration"
+    ],
+    "MaterialBatch": [
+      "MaterialBatch_id",
+      "expiration_date",
+      "material_type",
+      "quality_certificates",
+      "quantity",
+      "supplier_info"
+    ],
+    "QualityCheckpoint": [
+      "QualityCheckpoint_id",
+      "acceptance_criteria",
+      "frequency_requirements",
+      "inspection_type"
+    ]
+  },
+  "relationship_properties": {
+    "CONSUMES": [
+      "consumption_quantity"
+    ],
+    "REQUIRES": [
+      "quantity_required"
+    ],
+    "VERIFIES_AGAINST": [
+      "verification_result",
+      "verified_at"
+    ]
+  },
+  "synonym_groups": {}
+}
