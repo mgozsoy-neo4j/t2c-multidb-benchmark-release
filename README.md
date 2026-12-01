@@ -1,6 +1,6 @@
 # T2C MultiDB Benchmark Release
 
-This folder is a standalone public benchmark release for multi-database
+This is a standalone public benchmark release for multi-database
 Text2Cypher.
 
 The repository is organized around top-level release artifacts plus three
